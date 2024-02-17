@@ -1,0 +1,13 @@
+<form method="post" action="{% url 'account_signup' %}">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <p>
+      <label for="first_name">First Name:</label>
+      <input type="text" name="first_name" id="first_name" required>
+  </p>
+  <p>
+      <label for="last_name">Last Name:</label>
+      <input type="text" name="last_name" id="last_name" required>
+  </p>
+  <button type="submit">Sign Up</button>
+</form>
