@@ -1,0 +1,1 @@
+web: gunicorn projectB04.projectB04.wsgi --log-file -
