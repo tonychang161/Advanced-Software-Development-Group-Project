@@ -40,7 +40,7 @@ SECRET_KEY = 'django-insecure-_3gle#mxh3fk%&a7x39zl5xkusu=nl(jpg-zj@c65qt+g$$1ea
 DEBUG = True
 
 # added urls
-ALLOWED_HOSTS = ['localhost','127.0.0.1','shout.herokuapp.com', 'https://shout-6e6ca17d8413.herokuapp.com/']
+ALLOWED_HOSTS = ['localhost','127.0.0.1','shout.herokuapp.com', 'shout-6e6ca17d8413.herokuapp.com']
 
 
 # Authentication backends:
