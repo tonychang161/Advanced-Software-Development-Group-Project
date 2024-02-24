@@ -1,1 +1,1 @@
-web: gunicorn projectB04.wsgi --log-file
+web: gunicorn projectB04.wsgi --log-file -
