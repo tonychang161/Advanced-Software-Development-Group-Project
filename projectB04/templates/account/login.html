@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static socialaccount %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Login</h2>
+    <form method="post" action="{% url 'account_login' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Log In</button>
+    </form>
+    <hr>
+    <h4>Or log in with:</h4>
+    {% providers_media_js %}
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">Hello, {{ user_first_name }} {{ user_last_name }}!</h1>
+    <p class="lead">Your email: {{ user_email }}</p>
+    {% if is_admin %}
+    <hr class="my-4">
+    <p>You are logged in as an admin.</p>
+    <p class="lead">
+        <a class="btn btn-primary btn-lg" href="/admin/" role="button">Admin Site</a>
+    </p>
+    {% else %}
+    <p>Welcome to the application! Enjoy your stay.</p>
+    {% endif %}
+</div>
+{% endblock %}
