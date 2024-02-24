@@ -37,7 +37,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-_3gle#mxh3fk%&a7x39zl5xkusu=nl(jpg-zj@c65qt+g$$1ea'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+if os.environ.get('PRODUCTION'):
+    DEBUG = False
+else:
+    DEBUG = True
 
 # added urls
 ALLOWED_HOSTS = ['localhost','127.0.0.1','shout.herokuapp.com', 'shout-6e6ca17d8413.herokuapp.com']
