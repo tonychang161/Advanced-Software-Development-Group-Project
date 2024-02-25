@@ -14,24 +14,8 @@ import os
 import dj_database_url
 from pathlib import Path
 
-
-# Site id
-SITE_ID = 1
-
-# google login redirect:
-LOGIN_REDIRECT_URL = '/'
-
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-
-# custom forms
-# ACCOUNT_SIGNUP_FORM_CLASS = 'accounts.forms.CustomSignupForm'
-
-
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-_3gle#mxh3fk%&a7x39zl5xkusu=nl(jpg-zj@c65qt+g$$1ea'
@@ -42,18 +26,40 @@ if os.environ.get('PRODUCTION'):
 else:
     DEBUG = True
 
-# added urls
 ALLOWED_HOSTS = ['localhost','127.0.0.1','shout.herokuapp.com', 'shout-6e6ca17d8413.herokuapp.com']
 
+ACCOUNT_FORMS = {'signup': 'myapp.forms.CustomSignupForm'}
 
-# Authentication backends:
-AUTHENTICATION_BACKENDS = (
-  'django.contrib.auth.backends.ModelBackend',
-  'allauth.account.auth_backends.AuthenticationBackend',
-)
+ACCOUNT_ADAPTER = 'myapp.adapter.CustomAccountAdapter'
+SOCIALACCOUNT_ADAPTER = 'myapp.adapter.CustomSocialAccountAdapter'
 
-# Email backend (not sure if we need it now, but just in case):
+ACCOUNT_AUTHENTICATION_METHOD = 'email'
+
+ACCOUNT_USERNAME_REQUIRED = False
+
+ACCOUNT_USER_MODEL_USERNAME_FIELD = None
+
+ACCOUNT_EMAIL_REQUIRED = True
+
+ACCOUNT_UNIQUE_EMAIL = True
+
+SOCIALACCOUNT_QUERY_EMAIL = True
+
+STATIC_URL = '/static/'
+
+LOGOUT_REDIRECT_URL = '/'
+
+
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_USE_TLS = True
+EMAIL_PORT = 587
+EMAIL_HOST_USER = 'nurbolampert@gmail.com'
+EMAIL_HOST_PASSWORD = 'Nurbol3125!'
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
 
 
 # Application definition
@@ -66,12 +72,17 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.contrib.sites',
-    'accounts',
     'allauth',
     'allauth.account',
     'allauth.socialaccount',
     'allauth.socialaccount.providers.google',
+    'myapp',
+    'crispy_forms',
 ]
+
+SITE_ID = 1
+
+LOGIN_REDIRECT_URL = '/'  # Redirect to home page after login
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -90,7 +101,7 @@ ROOT_URLCONF = 'projectB04.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'], # specifies the path to the templates directory
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
