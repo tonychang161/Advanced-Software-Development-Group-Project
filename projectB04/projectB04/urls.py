@@ -17,11 +17,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from myapp import views
+# from myapp.views import direct_google_login
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('accounts/', include('allauth.urls')),  
+    path('accounts/', include('allauth.urls')),
+    # path('accounts/google/direct-login/', direct_google_login, name='direct_google_login'),
     path('', views.home, name='home'),
-    path('accounts/logout/', views.custom_logout, name='account_logout'),  
+    # path('accounts/logout/', views.custom_logout, name='account_logout'),  
 ]
 

@@ -28,10 +28,16 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
-# settings.py
 ACCOUNT_FORMS = {'signup': 'myapp.forms.CustomSignupForm'}
 
+ACCOUNT_ADAPTER = 'myapp.adapter.CustomAccountAdapter'
 SOCIALACCOUNT_ADAPTER = 'myapp.adapter.CustomSocialAccountAdapter'
+
+ACCOUNT_AUTHENTICATION_METHOD = 'email'
+
+ACCOUNT_USERNAME_REQUIRED = False
+
+ACCOUNT_USER_MODEL_USERNAME_FIELD = None
 
 ACCOUNT_EMAIL_REQUIRED = True
 
@@ -46,7 +52,7 @@ LOGOUT_REDIRECT_URL = '/'
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_USE_TLS = True
 EMAIL_PORT = 587

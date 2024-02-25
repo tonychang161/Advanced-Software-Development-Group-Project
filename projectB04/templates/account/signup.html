@@ -2,22 +2,20 @@
 
 {% load i18n %}
 {% load crispy_forms_tags %}
-{% load socialaccount %}  {# Load socialaccount tags #}
+{% load socialaccount %}  {# Ensure socialaccount tags are loaded #}
 
 {% block title %}{% trans "Sign Up" %}{% endblock %}
 
 {% block content %}
 <div class="container mt-5">
-    <h1>{% trans "Sign Up" %}</h1>
-    <!-- Social Account Sign Up -->
     <div class="social-signup">
         <h2>{% trans "Sign Up with" %}</h2>
-        {% providers_media_js %}
+        {% get_providers as socialaccount_providers %}
+        {% for provider in socialaccount_providers %}
+            <a href="{% provider_login_url provider.id method="oauth2" %}" class="btn btn-outline-secondary">Sign up with {{ provider.name }}</a>
+        {% endfor %}
     </div>
-    <!-- Divider between social and regular sign up -->
-    <div class="text-center my-3">
-        <span>{% trans "or" %}</span>
-    </div>
+    {% trans "or" %}
     <form method="post" action="{% url 'account_signup' %}">
         {% csrf_token %}
         {{ form.non_field_errors }}

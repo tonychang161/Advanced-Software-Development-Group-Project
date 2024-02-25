@@ -10,6 +10,12 @@
     </form>
     <hr>
     <h4>Or log in with:</h4>
-    {% providers_media_js %}
+    {% load socialaccount %}
+    {% get_providers as socialaccount_providers %}
+    {% for provider in socialaccount_providers %}
+        <a href="{% provider_login_url provider.id method="oauth2" %}" class="btn btn-secondary">Login with {{ provider.name }}</a>
+    {% endfor %}
+    <hr>
+    <p>Don't have an account? <a href="{% url 'account_signup' %}" class="btn btn-outline-primary">Sign Up</a></p>
 </div>
 {% endblock %}
