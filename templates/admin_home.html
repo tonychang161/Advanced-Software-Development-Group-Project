@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Admin Home{% endblock %}
+{% block content %}
+<div class="p-6 max-w-sm mx-auto bg-white rounded-xl shadow-md flex items-center space-x-4">
+    <div>
+        <div class="text-xl font-medium text-black">Welcome, {{ user.first_name }}</div>
+        <p class="text-gray-500">You're logged in as an admin.</p>
+    </div>
+</div>
+{% endblock %}
