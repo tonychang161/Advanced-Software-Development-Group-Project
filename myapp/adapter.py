@@ -39,7 +39,6 @@ class CustomSocialAccountAdapter(DefaultSocialAccountAdapter):
             base_username = user.email.split('@')[0] 
             user.username = self.generate_unique_username(base_username.lower())
             user.set_password(request.user.password)
-            print(user.password)
             user.save()
             
             email_address = user.email
