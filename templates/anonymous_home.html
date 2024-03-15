@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Anonymous User Home{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-body">
+                    <h5 class="card-title">Welcome!</h5>
+                    <p class="card-text">You're currently browsing as an anonymous user.</p>
+                    <a href="{% url 'account_login' %}" class="btn btn-primary">Log In</a>
+                    <a href="{% url 'account_signup' %}" class="btn btn-secondary">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

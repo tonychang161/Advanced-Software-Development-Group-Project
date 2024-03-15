@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect
 
 @login_required
 def home(request):
@@ -18,6 +19,11 @@ def home(request):
     }
 
     return render(request, 'myapp/home.html', context)
+
+def anonymous_home(request):
+    if request.user.is_authenticated:
+        return redirect('home')  # Redirect authenticated users to the main home page
+    return render(request, 'anonymous_home.html')
 
 # from django.contrib.auth import logout
 

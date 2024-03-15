@@ -47,5 +47,8 @@
 
         <button type="submit" class="btn btn-primary">{% trans "Sign Up" %}</button>
     </form>
+    <div class="mt-3">
+        <a href="{% url 'anonymous_home' %}" class="btn btn-secondary">{% trans "Browse as Anonymous User" %}</a>
+    </div>
 </div>
 {% endblock %}
