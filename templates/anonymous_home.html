@@ -12,6 +12,20 @@
                     <p class="card-text">You're currently browsing as an anonymous user.</p>
                     <a href="{% url 'account_login' %}" class="btn btn-primary">Log In</a>
                     <a href="{% url 'account_signup' %}" class="btn btn-secondary">Sign Up</a>
+                    
+                    <!-- Add a form for message and file upload -->
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea class="form-control" id="message" name="message" rows="3" placeholder="Type your message here..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="file">Upload File</label>
+                            <input type="file" class="form-control-file" id="file" name="file">
+                        </div>
+                        <button type="submit" class="btn btn-success">Submit</button>
+                    </form>
                 </div>
             </div>
         </div>
