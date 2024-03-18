@@ -12,6 +12,7 @@
     <a href="{% url 'view_reports' %}" class="btn btn-primary">View Reports</a>
     {% else %}
     <p>Welcome to Shout!</p>
+    <a href="{% url 'report' %}" class="btn btn-warning">Submit a Report</a>
     {% endif %}
 </div>
 {% endblock %}
