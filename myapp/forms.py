@@ -16,14 +16,9 @@ class CustomSignupForm(SignupForm):
     
 
 class ReportForm(forms.ModelForm):
-    file = forms.FileField(required=False, widget=forms.FileInput(attrs={'class': 'form-control'}))
-
     class Meta:
         model = Report
         fields = ['description']
-        widgets = {
-            'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 3}),
-        }
     
     # def clean_file(self):
     #     file = self.cleaned_data.get('file', False)
