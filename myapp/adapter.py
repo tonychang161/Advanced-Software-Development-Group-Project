@@ -35,11 +35,16 @@ class CustomSocialAccountAdapter(DefaultSocialAccountAdapter):
     
     def save_user(self, request, sociallogin, form=None):
         user = super().save_user(request, sociallogin, form)
+        
         if sociallogin.account.provider == 'google':
-            base_username = user.email.split('@')[0] 
+            base_username = user.email.split('@')[0]
             user.username = self.generate_unique_username(base_username.lower())
-            user.set_password(request.user.password)
-            print(user.password)
+            
+            first_name = sociallogin.account.extra_data.get('given_name', '')
+            last_name = sociallogin.account.extra_data.get('family_name', '')
+            user.first_name = first_name
+            user.last_name = last_name
+            
             user.save()
             
             email_address = user.email
@@ -47,4 +52,5 @@ class CustomSocialAccountAdapter(DefaultSocialAccountAdapter):
             email.verified = True
             email.primary = True
             email.save()
+
         return user

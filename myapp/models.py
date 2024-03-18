@@ -2,6 +2,7 @@ from django.db import models
 from django.dispatch import receiver
 from allauth.account.signals import user_signed_up
 from django.contrib.auth.models import User
+import uuid
 
 @receiver(user_signed_up)
 def populate_profile(request, user, **kwargs):
@@ -12,4 +13,19 @@ def populate_profile(request, user, **kwargs):
         user.last_name = sociallogin.account.extra_data.get('last_name', user.last_name)
         user.save()
 
+class Report(models.Model):
+    report_uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+    description = models.TextField(max_length=300)
 
+    def __str__(self):
+        return f"Report {self.report_uuid}: {self.description[:50]}"
+
+
+class ReportS3File(models.Model):
+    report = models.ForeignKey(Report,
+                               related_name='s3_files',
+                               on_delete=models.CASCADE)
+    s3_key = models.CharField(max_length=1024)
+
+    def str(self):
+        return f"S3 Key: {self.s3_key} for Report: {self.report.report_uuid}"
