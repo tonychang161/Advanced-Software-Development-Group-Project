@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.urls import reverse
 from django.http import HttpResponseRedirect
@@ -7,7 +7,10 @@ from myapp.s3bucket import upload
 from myapp.models import ReportS3File
 from myapp.forms import ReportForm
 from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.csrf import csrf_protect
 from .models import Report, ReportS3File
+from .s3bucket import upload, generate_presigned_url
+
 
 @login_required
 def home(request):
@@ -40,16 +43,21 @@ def admin_home(request):
     return render(request, 'admin_home.html')
 
 def view_reports(request):
-    # reports = Report.objects.all().order_by('-id')  # Assuming you want the newest reports first
-    # for report in reports:
-    #     report.files = ReportS3File.objects.filter(report=report)
-        
-    # context = {
-    #     'reports': reports,
-    # }
-    # , context
-    
-    return render(request, 'view_reports.html')
+    reports_with_files = []
+    reports = Report.objects.all()
+
+    for report in reports:
+        s3_files = report.s3_files.all()
+        presigned_urls = [
+            (file.s3_key.split('/')[-1], generate_presigned_url(file.s3_key))
+            for file in s3_files
+        ]
+        reports_with_files.append({
+            'report': report,
+            'files': presigned_urls  # This could be an empty list if no files are associated
+        })
+
+    return render(request, 'view_reports.html', {'reports_with_files': reports_with_files})
 
 def anonymous_home(request):
     if request.user.is_authenticated:
@@ -59,10 +67,13 @@ def anonymous_home(request):
 def upload_success(request):
     return render(request, 'upload_success.html')
 
+@csrf_protect
 def report(request):
     if request.method == 'POST':
+        print("Form is being submitted")
         form = ReportForm(request.POST, request.FILES)
         if form.is_valid():
+            print("Form is valid")
             report_instance = form.save(commit=False)
             report_instance.description = form.cleaned_data["description"]
             report_instance.save()
@@ -85,7 +96,7 @@ def report(request):
                 print("Upload of one or more files failed. Report not saved.")
                 report_instance.delete()
             else:
-                return HttpResponseRedirect(reverse("app:upload_success"))
+                return HttpResponseRedirect(reverse("upload_success"))
     else:
         form = ReportForm()
 
