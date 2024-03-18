@@ -188,3 +188,11 @@ try:
         django_heroku.settings(locals())
 except ImportError:
     found = False
+
+AWS_STORAGE_BUCKET_NAME = os.environ.get('AWS_STORAGE_BUCKET_NAME',
+                                        'shoutbucket')
+AWS_REGION = os.environ.get('AWS_REGION', 'us-east-1')
+
+STATICFILES_STORAGE = "storages.backends.s3.S3Storage"
+AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
