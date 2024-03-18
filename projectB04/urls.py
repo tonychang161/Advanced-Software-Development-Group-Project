@@ -25,6 +25,10 @@ urlpatterns = [
     # path('accounts/google/direct-login/', direct_google_login, name='direct_google_login'),
     path('', views.home, name='home'),
     # path('accounts/logout/', views.custom_logout, name='account_logout'),  
-    path('anonymous-home/', views.anonymous_home, name='anonymous_home')
+    path('anonymous-home/', views.anonymous_home, name='anonymous_home'),
+    path('report/', views.report, name='report'), 
+    path('upload_success/', views.upload_success, name='upload_success'),  
+    path('admin_home/', views.admin_home, name='admin_home'),
+    path('view_reports', views.view_reports, name='view_reports'),
 ]
 
