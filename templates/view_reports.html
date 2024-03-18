@@ -1,32 +1,38 @@
 {% extends 'base.html' %}
 
+{% load myapp_filters %}
+
 {% block content %}
 <div class="container py-5">
     <h1>Report Submissions</h1>
-    {% if reports %}
-        {% for report in reports %}
-        <div class="card mb-4">
-            <div class="card-header">
-                Report ID: {{ report.report_uuid }}
-            </div>
-            <div class="card-body">
-                <h5 class="card-title">Description</h5>
-                <p class="card-text">{{ report.description }}</p>
-                {% if report.files %}
-                    <h5 class="card-title">Files</h5>
-                    <ul>
-                    {% for file in report.files %}
-                        <li><a href="{{ file.s3_key }}" target="_blank">View File</a></li>
+    <ul class="list-group">
+        {% for report_with_files in reports_with_files %}
+        <li class="list-group-item">
+            <div class="container">
+                <h2>Report Details</h2>
+                <p><strong>Report ID:</strong> {{ report_with_files.report.report_uuid }}</p>
+                <p><strong>Description:</strong> {{ report_with_files.report.description }}</p>
+                {% if report_with_files.files %}
+                <h3>Files</h3>
+                <ul class="list-group">
+                    {% for file_name, presigned_url in report_with_files.files %}
+                    <li class="list-group-item">
+                        {% if file_name|lower|endswith:".jpg" or file_name|lower|endswith:".jpeg" %}
+                        <img src="{{ presigned_url }}" alt="{{ file_name }}" style="max-width:100%; height:auto;">
+                        {% elif file_name|lower|endswith:".pdf" %}
+                        <a href="{{ presigned_url }}" target="_blank">{{ file_name }}</a>
+                        {% else %}
+                        <a href="{{ presigned_url }}" target="_blank">{{ file_name }}</a>
+                        {% endif %}
+                    </li>
                     {% endfor %}
-                    </ul>
+                </ul>
                 {% else %}
-                    <p>No files attached.</p>
+                <p>No files attached.</p>
                 {% endif %}
-            </div>
-        </div>
+              </div>
+        </li>
         {% endfor %}
-    {% else %}
-        <p>No reports have been submitted yet.</p>
-    {% endif %}
+      </ul>
 </div>
 {% endblock %}
