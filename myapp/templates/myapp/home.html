@@ -8,6 +8,8 @@
     {% if is_admin %}
     <hr class="my-4">
     <p>You are logged in as an admin.</p>
+    <p>As an admin, you can view all report submissions.</p>
+    <a href="{% url 'view_reports' %}" class="btn btn-primary">View Reports</a>
     {% else %}
     <p>Welcome to Shout!</p>
     {% endif %}
