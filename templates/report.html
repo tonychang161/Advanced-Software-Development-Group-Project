@@ -1,30 +1,44 @@
-{% extends 'base.html' %}
-{% block title %}User Home{% endblock %}
+{% extends "base.html" %}
 {% block content %}
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card shadow-lg">
-                <div class="card-body">
-                    <h5 class="card-title mb-4">Submit a Report</h5>
-                    <form method="post" enctype="multipart/form-data">
-                        {% csrf_token %}
-                        <div class="mb-3">
-                            <label for="message" class="form-label">Your Message</label>
-                            <textarea class="form-control" id="message" name="message" rows="3" placeholder="Type your message here..."></textarea>
-                        </div>
-                        <div class="mb-3">
-                            <label for="file" class="form-label">Upload File</label>
-                            <input type="file" class="form-control" id="file" name="file" aria-describedby="fileHelpBlock">
-                            <div id="fileHelpBlock" class="form-text">
-                                Acceptable formats: txt, pdf, jpg.
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-success">Submit</button>
-                    </form>
+<div class="container mt-5">
+    <form action="{% url 'report' %}"
+          method="post"
+          enctype="multipart/form-data"
+          id="reportForm">
+        {% csrf_token %}
+        <fieldset>
+            <legend class="mb-4">
+                <h1>Report Submission</h1>
+            </legend>
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control"
+                          name="description"
+                          id="description"
+                          rows="3"
+                          placeholder="Describe your report"></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="file" class="form-label">Upload file</label>
+                <input type="file"
+                       class="form-control"
+                       name="files"
+                       id="file"
+                       accept=".txt,.pdf,.jpg,.jpeg"
+                       multiple>
+            </div>
+            <div id="loadingSpinner" class="text-center" style="display: none;">
+                <div class="spinner-border" role="status">
                 </div>
             </div>
-        </div>
-    </div>
+            <input type="submit" value="Submit" class="btn btn-outline-danger">
+        </fieldset>
+    </form>
 </div>
+<script>
+document.getElementById('reportForm').addEventListener('submit', function() {
+    document.getElementById('loadingSpinner').style.display = 'block';
+    this.querySelector('[type="submit"]').disabled = true;
+});
+</script>
 {% endblock %}
