@@ -26,7 +26,6 @@ class HomePageTest(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(username='user', password='testpassword123')
 
-    def test_home_page_for_logged_in_user(self):
-        self.client.login(username='user', password='testpassword123')
-        response = self.client.get(reverse('home'))  # Make sure 'home' is the correct name for your home view
-        self.assertEqual(response.status_code, 200)
+    def test_home_page_for_anon_user(self):
+        response = self.client.get(reverse('home'))
+        self.assertEqual(response.status_code, 302)
