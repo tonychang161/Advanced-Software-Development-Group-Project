@@ -5,32 +5,37 @@
 {% block content %}
 <div class="container py-5">
     <h1>Report Submissions</h1>
-    <ul class="list-group">
-        {% for report_with_files in reports_with_files %}
-        <li class="list-group-item">
-            <div class="container">
-                <h2>Report Details</h2>
-                <!-- Make the Report ID a clickable link to the report's detail view -->
-                <p><strong>Report ID:</strong> <a href="{% url 'report_detail' report_with_files.report.report_uuid %}">{{ report_with_files.report.report_uuid }}</a></p>
-                <p><strong>Status:</strong> {{ report_with_files.report.get_status_display }}</p>
-                {% if report_with_files.files %}
-                    {% for file_name, presigned_url in report_with_files.files %}
-                    <li class="list-group-item">
+
+    {% for report_with_files in reports_with_files %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">Report Details</h5>
+            <h6 class="card-subtitle mb-2 text-muted">Report ID: <a href="{% url 'report_detail' report_with_files.report.report_uuid %}">{{ report_with_files.report.report_uuid }}</a></h6>
+            <p class="card-text"><strong>Status:</strong> {{ report_with_files.report.get_status_display }}</p>
+            
+            {% if report_with_files.files %}
+            <div class="mb-2">
+                <strong>Files:</strong>
+                <ul>
+                {% for file_name, presigned_url in report_with_files.files %}
+                    <li>
+                        <!-- Simplified for display; customize as needed -->
                         {% if file_name|lower|endswith:".jpg" or file_name|lower|endswith:".jpeg" %}
-                        <p>Jpg image attached. Please view detail to see file.</p>
+                        Jpg image attached. Please view detail to see file.
                         {% elif file_name|lower|endswith:".pdf" %}
-                        <p>Pdf file attached. Please view detail to see file.</p>
+                        Pdf file attached. Please view detail to see file.
                         {% else %}
-                        <p>Text file attached. Please view detail to see file.</p>
+                        Text file attached. Please view detail to see file.
                         {% endif %}
                     </li>
-                    {% endfor %}
-                {% else %}
-                <p>No files attached.</p>
-                {% endif %}
+                {% endfor %}
+                </ul>
             </div>
-        </li>
-        {% endfor %}
-    </ul>
+            {% else %}
+            <p>No files attached.</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
 </div>
 {% endblock %}
