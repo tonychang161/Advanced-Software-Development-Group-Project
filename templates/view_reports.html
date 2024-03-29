@@ -5,48 +5,36 @@
 {% block content %}
 <div class="container py-5">
     <h1>Report Submissions</h1>
-    <ul class="list-group">
-        {% for report_with_files in reports_with_files %}
-        <li class="list-group-item">
-            <div class="container">
-                <h2>Report Details</h2>
-                <p><strong>Report ID:</strong> {{ report_with_files.report.report_uuid }}</p>
-                <p><strong>Description:</strong> {{ report_with_files.report.description }}</p>
-                {% if report_with_files.files %}
-                <h3>Files</h3>
-                <ul class="list-group">
-                    {% for file_name, presigned_url in report_with_files.files %}
-                    <li class="list-group-item">
+
+    {% for report_with_files in reports_with_files %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">Report Details</h5>
+            <h6 class="card-subtitle mb-2 text-muted">Report ID: <a href="{% url 'report_detail' report_with_files.report.report_uuid %}">{{ report_with_files.report.report_uuid }}</a></h6>
+            <p class="card-text"><strong>Status:</strong> {{ report_with_files.report.get_status_display }}</p>
+            
+            {% if report_with_files.files %}
+            <div class="mb-2">
+                <strong>Files:</strong>
+                <ul>
+                {% for file_name, presigned_url in report_with_files.files %}
+                    <li>
                         {% if file_name|lower|endswith:".jpg" or file_name|lower|endswith:".jpeg" %}
-                        <img src="{{ presigned_url }}" alt="{{ file_name }}" style="max-width:100%; height:auto;">
+                        Jpg image attached. Please view detail to see file.
                         {% elif file_name|lower|endswith:".pdf" %}
-                        <embed
-                            src="{{ presigned_url }}"
-                            type="application/pdf"
-                            frameBorder="0"
-                            scrolling="auto"
-                            height="100%"
-                            width="100%"
-                        ></embed>
+                        Pdf file attached. Please view detail to see file.
                         {% else %}
-                        <embed
-                            src="{{ presigned_url }}"
-                            type="text/plain"
-                            frameBorder="0"
-                            scrolling="auto"
-                            height="100%"
-                            width="100%"
-                        ></embed>
+                        Text file attached. Please view detail to see file.
                         {% endif %}
                     </li>
-                    {% endfor %}
+                {% endfor %}
                 </ul>
-                {% else %}
-                <p>No files attached.</p>
-                {% endif %}
-              </div>
-        </li>
-        {% endfor %}
-      </ul>
+            </div>
+            {% else %}
+            <p>No files attached.</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
 </div>
 {% endblock %}

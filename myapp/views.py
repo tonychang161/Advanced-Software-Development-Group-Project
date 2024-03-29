@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from django.urls import reverse
 from django.http import HttpResponseRedirect
 import uuid
@@ -10,6 +11,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.views.decorators.csrf import csrf_protect
 from .models import Report, ReportS3File
 from .s3bucket import upload, generate_presigned_url
+from .forms import ReportResolveForm
 
 
 @login_required
@@ -41,6 +43,30 @@ def admin_home(request):
     # }
     
     return render(request, 'admin_home.html')
+
+@staff_member_required
+def report_detail(request, report_uuid):
+    report = get_object_or_404(Report, report_uuid=report_uuid)
+    if request.method == 'POST':
+        form = ReportResolveForm(request.POST, instance=report)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Report updated successfully.')
+            return redirect('report_detail', report_uuid=report_uuid)
+    else:
+        form = ReportResolveForm(instance=report)
+
+    if report.status == 'New':
+        report.status = 'In Progress'
+        report.save()
+    files = ReportS3File.objects.filter(report=report)
+    presigned_urls = [(file, generate_presigned_url(file.s3_key)) for file in files]
+    context = {
+        'report': report,
+        'presigned_urls': presigned_urls,
+    }
+    context['form'] = form
+    return render(request, 'report_detail.html', context)
 
 def view_reports(request):
     reports_with_files = []
@@ -104,6 +130,13 @@ def report(request):
         form = ReportForm()
 
     return render(request, "report.html", {'form': form})
+
+@staff_member_required
+def mark_as_resolved(request, report_uuid):
+    report = get_object_or_404(Report, report_uuid=report_uuid)
+    report.status = 'Resolved'
+    report.save()
+    return redirect('report_detail', report_uuid=report_uuid)
 # from django.contrib.auth import logout
 
 # def custom_logout(request):
