@@ -22,6 +22,12 @@
                     </li>
                     {% if user.is_authenticated %}
                     <li class="nav-item">
+                        <form action="{% url 'my_reports' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-link nav-link">My Reports</button>
+                        </form>
+                    </li>
+                    <li class="nav-item">
                         <form action="{% url 'account_logout' %}" method="post">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-link nav-link">Logout</button>
