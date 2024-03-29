@@ -20,7 +20,7 @@
                 <img src="{{ url }}" alt="{{ file_name }}" style="max-width:100%; height:auto;">
                 {% elif file_name|lower|endswith:".pdf" %}
                 <embed
-                    src="{{ presigned_url }}"
+                    src="{{ url }}"
                     type="application/pdf"
                     frameBorder="0"
                     scrolling="auto"
@@ -29,7 +29,7 @@
                 ></embed>
                 {% else %}
                 <embed
-                    src="{{ presigned_url }}"
+                    src="{{ url }}"
                     type="text/plain"
                     frameBorder="0"
                     scrolling="auto"
