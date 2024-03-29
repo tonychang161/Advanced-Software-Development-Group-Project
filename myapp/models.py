@@ -34,6 +34,7 @@ class Report(models.Model):
     report_uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     description = models.TextField(max_length=300)
     status = models.CharField(max_length = 32, choices = STATUSES, default = 'New')
+    notes = models.TextField(blank=True, null=True)
 
     def __str__(self):
         return f"Report {self.report_uuid}: {self.description[:50]}"

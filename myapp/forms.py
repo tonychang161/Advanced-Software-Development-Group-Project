@@ -30,3 +30,12 @@ class ReportForm(forms.ModelForm):
     #         return file
     #     else:
     #         raise forms.ValidationError("Couldn't read uploaded file.")
+
+class ReportResolveForm(forms.ModelForm):
+    class Meta:
+        model = Report
+        fields = ['status', 'notes']
+        widgets = {
+            'status': forms.Select(choices=Report.STATUSES),
+            'notes': forms.Textarea(attrs={'rows': 4}),
+        }
