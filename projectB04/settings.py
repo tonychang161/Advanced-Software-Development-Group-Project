@@ -52,7 +52,6 @@ AUTHENTICATION_BACKENDS = (
     "allauth.account.auth_backends.AuthenticationBackend"
 )
 
-STATIC_URL = '/static/'
 
 LOGOUT_REDIRECT_URL = '/'
 
@@ -171,7 +170,6 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
-STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Default primary key field type
@@ -195,8 +193,9 @@ AWS_REGION = os.environ.get('AWS_REGION', 'us-east-1')
 
 # STATICFILES_STORAGE = "storages.backends.s3.S3Storage"
 
-DEFAULT_FILE_STORAGE = "storages.backends.s3.S3Storage"
-MEDIA_URL = 'https://shoutbucket.s3.amazonaws.com/shoutbucket/'
+DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+MEDIA_URL = 'https://shoutbucket.s3.amazonaws.com/'
+
 
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 STATIC_URL = '/static/'
