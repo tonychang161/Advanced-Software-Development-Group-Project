@@ -45,8 +45,8 @@ def admin_home(request):
 @staff_member_required
 def report_detail(request, report_uuid):
     report = get_object_or_404(Report, report_uuid=report_uuid)
-    if report.status == 'new':
-        report.status = 'in_progress'
+    if report.status == 'New':
+        report.status = 'In Progress'
         report.save()
     files = ReportS3File.objects.filter(report=report)
     presigned_urls = [(file, generate_presigned_url(file.s3_key)) for file in files]
