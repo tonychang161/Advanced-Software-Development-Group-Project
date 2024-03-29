@@ -16,6 +16,7 @@ def upload(file, key):
             key,
             ExtraArgs={
                 'ContentType': content_type  
+                'ContentType': content_type
             }
         )
         return True

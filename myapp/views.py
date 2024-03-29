@@ -85,6 +85,9 @@ def view_reports(request):
 
     return render(request, 'view_reports.html', {'reports_with_files': reports_with_files})
 
+def my_reports(request):
+    return render(request, 'my_reports.html')
+
 def anonymous_home(request):
     if request.user.is_authenticated:
         return redirect('home')  # Redirect authenticated users to the main home page

@@ -19,7 +19,6 @@
                 <ul>
                 {% for file_name, presigned_url in report_with_files.files %}
                     <li>
-                        <!-- Simplified for display; customize as needed -->
                         {% if file_name|lower|endswith:".jpg" or file_name|lower|endswith:".jpeg" %}
                         Jpg image attached. Please view detail to see file.
                         {% elif file_name|lower|endswith:".pdf" %}
