@@ -28,7 +28,7 @@ def home(request):
         'is_admin': request.user.is_staff
     }
 
-    return render(request, 'myapp/home.html', context)
+    return render(request, 'home.html', context)
 
 @staff_member_required
 def admin_home(request):
@@ -101,6 +101,9 @@ def report(request):
         form = ReportForm()
 
     return render(request, "report.html", {'form': form})
+
+def welcome(request):
+    return render(request, 'welcome.html')
 # from django.contrib.auth import logout
 
 # def custom_logout(request):

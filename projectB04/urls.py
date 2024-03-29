@@ -29,5 +29,6 @@ urlpatterns = [
     path('report', views.report, name='report'), 
     path('upload_success/', views.upload_success, name='upload_success'),  
     path('admin_home/', views.admin_home, name='admin_home'),
-    path('view_reports', views.view_reports, name='view_reports'),]
+    path('view_reports', views.view_reports, name='view_reports'),
+    path('welcome/', views.welcome, name='welcome'),]
 
