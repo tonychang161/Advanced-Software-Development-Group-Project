@@ -3,6 +3,7 @@ from django.dispatch import receiver
 from allauth.account.signals import user_signed_up
 from django.contrib.auth.models import User
 import uuid
+import random
 
 @receiver(user_signed_up)
 def populate_profile(request, user, **kwargs):
@@ -11,7 +12,21 @@ def populate_profile(request, user, **kwargs):
         # Assuming sociallogin.account.extra_data contains the necessary info
         user.first_name = sociallogin.account.extra_data.get('first_name', user.first_name)
         user.last_name = sociallogin.account.extra_data.get('last_name', user.last_name)
+        
+        # Generate a username using the first_name and a sequence of 5 random digits
+        random_digits = random.randint(10000, 99999)
+        new_username = f"{user.first_name}{random_digits}"
+        
+        # Ensure the new username is unique
+        while User.objects.filter(username=new_username).exists():
+            random_digits = random.randint(10000, 99999)
+            new_username = f"{user.first_name}{random_digits}"
+        
+        user.username = new_username
+        
         user.save()
+
+
 
 class Report(models.Model):
     report_uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
