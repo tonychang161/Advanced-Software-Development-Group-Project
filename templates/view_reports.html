@@ -20,9 +20,23 @@
                         {% if file_name|lower|endswith:".jpg" or file_name|lower|endswith:".jpeg" %}
                         <img src="{{ presigned_url }}" alt="{{ file_name }}" style="max-width:100%; height:auto;">
                         {% elif file_name|lower|endswith:".pdf" %}
-                        <a href="{{ presigned_url }}" target="_blank">{{ file_name }}</a>
+                        <embed
+                            src="{{ presigned_url }}"
+                            type="application/pdf"
+                            frameBorder="0"
+                            scrolling="auto"
+                            height="100%"
+                            width="100%"
+                        ></embed>
                         {% else %}
-                        <a href="{{ presigned_url }}" target="_blank">{{ file_name }}</a>
+                        <embed
+                            src="{{ presigned_url }}"
+                            type="text/plain"
+                            frameBorder="0"
+                            scrolling="auto"
+                            height="100%"
+                            width="100%"
+                        ></embed>
                         {% endif %}
                     </li>
                     {% endfor %}
