@@ -193,6 +193,13 @@ AWS_STORAGE_BUCKET_NAME = os.environ.get('AWS_STORAGE_BUCKET_NAME',
                                         'shoutbucket')
 AWS_REGION = os.environ.get('AWS_REGION', 'us-east-1')
 
-STATICFILES_STORAGE = ["storages.backends.s3.S3Storage", 'whitenoise.storage.CompressedManifestStaticFilesStorage']
+# STATICFILES_STORAGE = "storages.backends.s3.S3Storage"
+
+DEFAULT_FILE_STORAGE = "storages.backends.s3.S3Storage"
+MEDIA_URL = 'https://shoutbucket.s3.amazonaws.com/shoutbucket/'
+
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STATIC_URL = '/static/'
+
 AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID')
 AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
