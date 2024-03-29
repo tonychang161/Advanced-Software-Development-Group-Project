@@ -31,6 +31,7 @@ urlpatterns = [
     path('admin_home/', views.admin_home, name='admin_home'),
     path('view_reports', views.view_reports, name='view_reports'),
     path('reports/<uuid:report_uuid>/', views.report_detail, name='report_detail'),
-    path('reports/<uuid:report_uuid>/resolve/', views.mark_as_resolved, name='mark_as_resolved'),]
-    path('my_reports', views.my_reports, name='my_reports')]
+    path('reports/<uuid:report_uuid>/resolve/', views.mark_as_resolved, name='mark_as_resolved'),
+    path('my_reports', views.my_reports, name='my_reports'),
+]
 
