@@ -10,29 +10,27 @@
         <li class="list-group-item">
             <div class="container">
                 <h2>Report Details</h2>
-                <p><strong>Report ID:</strong> {{ report_with_files.report.report_uuid }}</p>
-                <p><strong>Description:</strong> {{ report_with_files.report.description }}</p>
+                <!-- Make the Report ID a clickable link to the report's detail view -->
+                <p><strong>Report ID:</strong> <a href="{% url 'report_detail' report_with_files.report.report_uuid %}">{{ report_with_files.report.report_uuid }}</a></p>
+                <p><strong>Status:</strong> {{ report_with_files.report.get_status_display }}</p>
                 {% if report_with_files.files %}
-                <h3>Files</h3>
-                <ul class="list-group">
                     {% for file_name, presigned_url in report_with_files.files %}
                     <li class="list-group-item">
                         {% if file_name|lower|endswith:".jpg" or file_name|lower|endswith:".jpeg" %}
-                        <img src="{{ presigned_url }}" alt="{{ file_name }}" style="max-width:100%; height:auto;">
+                        <p>Jpg image attached. Please view detail to see file.</p>
                         {% elif file_name|lower|endswith:".pdf" %}
-                        <a href="{{ presigned_url }}" target="_blank">{{ file_name }}</a>
+                        <p>Pdf file attached. Please view detail to see file.</p>
                         {% else %}
-                        <a href="{{ presigned_url }}" target="_blank">{{ file_name }}</a>
+                        <p>Text file attached. Please view detail to see file.</p>
                         {% endif %}
                     </li>
                     {% endfor %}
-                </ul>
                 {% else %}
                 <p>No files attached.</p>
                 {% endif %}
-              </div>
+            </div>
         </li>
         {% endfor %}
-      </ul>
+    </ul>
 </div>
 {% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load myapp_filters %}
+
+{% block content %}
+<div class="container py-5">
+    <h1>Report Detail</h1>
+    <div class="mb-4">
+        <p><strong>Report ID:</strong> {{ report.report_uuid }}</p>
+        <p><strong>Description:</strong> {{ report.description }}</p>
+        <p><strong>Status:</strong> {{ report.get_status_display }}</p>
+    </div>
+
+    {% if presigned_urls %}
+    <h3>Files</h3>
+    <ul class="list-group">
+        {% for file, url in presigned_urls %}
+        <li class="list-group-item">
+            {% with file_name=file.s3_key|filename_from_path %}
+                {% if file_name|lower|endswith:".jpg" or file_name|lower|endswith:".jpeg" %}
+                <img src="{{ url }}" alt="{{ file_name }}" style="max-width:100%; height:auto;">
+                {% elif file_name|lower|endswith:".pdf" %}
+                <a href="{{ url }}" target="_blank">{{ file_name }}</a>
+                {% else %}
+                <a href="{{ url }}" target="_blank">{{ file_name }}</a>
+                {% endif %}
+            {% endwith %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No files attached to this report.</p>
+    {% endif %}
+
+    <a href="{% url 'view_reports' %}" class="btn btn-primary">Back to Reports List</a>
+</div>
+{% endblock %}

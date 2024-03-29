@@ -42,6 +42,20 @@ def admin_home(request):
     
     return render(request, 'admin_home.html')
 
+@staff_member_required
+def report_detail(request, report_uuid):
+    report = get_object_or_404(Report, report_uuid=report_uuid)
+    if report.status == 'new':
+        report.status = 'in_progress'
+        report.save()
+    files = ReportS3File.objects.filter(report=report)
+    presigned_urls = [(file, generate_presigned_url(file.s3_key)) for file in files]
+    context = {
+        'report': report,
+        'presigned_urls': presigned_urls,
+    }
+    return render(request, 'report_detail.html', context)
+
 def view_reports(request):
     reports_with_files = []
     reports = Report.objects.all()
