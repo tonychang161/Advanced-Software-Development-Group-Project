@@ -31,8 +31,8 @@ def populate_profile(request, user, **kwargs):
 class Report(models.Model):
     STATUSES = (('new', 'New'), ('in_progress', 'In Progress'), ('resolved', 'Resolved'))
     
-    user = models.ForeignKey(User, blank=True, null=True, on_delete=models.SET_NULL)
     report_uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+    user = models.ForeignKey(User, blank=True, null=True, on_delete=models.SET_NULL)
     date_made = models.DateTimeField(auto_now_add=True)
     description = models.TextField(max_length=300)
     status = models.CharField(max_length=32, choices=STATUSES, default='New')
