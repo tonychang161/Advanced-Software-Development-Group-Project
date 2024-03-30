@@ -23,7 +23,7 @@
         <div class="card mb-3">
             <div class="card-body">
                 <h5 class="card-title">Report Details</h5>
-                <h6 class="card-subtitle mb-2 text-muted">Report ID: <a href="{% url 'report_detail' report_with_files.report.report_uuid %}">{{ report_with_files.report.report_uuid }}</a></h6>
+                <h6 class="card-subtitle mb-2 text-muted">Report ID: {{ report_with_files.report.report_uuid }}</a></h6>
                 <p class="card-text"><strong>Status:</strong> {{ report_with_files.report.get_status_display }}</p>
                 
                 {% if report_with_files.files %}
@@ -45,6 +45,9 @@
                 </div>
                 {% else %}
                 <p>No files attached.</p>
+                {% endif %}
+                {% if report_with_files.report.notes %}
+                <p>Message from admin: {{ report_with_files.report.notes }}<p>
                 {% endif %}
             </div>
         </div>
