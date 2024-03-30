@@ -100,7 +100,7 @@ def upload_success(request):
 def report(request):
     if request.method == 'POST':
         print("Form is being submitted")
-        form = ReportForm(request.POST, request.FILES)
+        form = ReportForm(request.POST, request.FILES, user=request.user)
         if form.is_valid():
             print("Form is valid")
             report_instance = form.save(commit=False)
@@ -127,7 +127,7 @@ def report(request):
             else:
                 return HttpResponseRedirect(reverse("upload_success"))
     else:
-        form = ReportForm()
+        form = ReportForm(user=request.user)
 
     return render(request, "report.html", {'form': form})
 
