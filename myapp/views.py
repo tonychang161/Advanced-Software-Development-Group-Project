@@ -111,6 +111,13 @@ def my_reports(request):
 
     return render(request, 'my_reports.html', context)
 
+
+def delete_report(request, report_uuid):
+    report = Report.objects.get(report_uuid=report_uuid)
+    report.delete()
+    return HttpResponseRedirect(reverse('my_reports'))
+
+
 def anonymous_home(request):
     if request.user.is_authenticated:
         return redirect('home')  # Redirect authenticated users to the main home page

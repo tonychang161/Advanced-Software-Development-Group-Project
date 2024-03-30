@@ -51,6 +51,10 @@
                 {% if report_with_files.report.notes %}
                 <p>Message from admin: {{ report_with_files.report.notes }}<p>
                 {% endif %}
+                <form action="{% url 'delete_report' report_with_files.report.report_uuid %}" method="POST">
+                    {% csrf_token %}
+                    <input class="btn btn-default btn-danger" type="submit" value="Delete Report"/>
+                </form>
             </div>
         </div>
         {% endfor %}
