@@ -83,10 +83,33 @@ def view_reports(request):
             'files': presigned_urls  # This could be an empty list if no files are associated
         })
 
-    return render(request, 'view_reports.html', {'reports_with_files': reports_with_files})
+    context = {
+        'reports_with_files': reports_with_files
+        }
+
+    return render(request, 'view_reports.html', context)
 
 def my_reports(request):
-    return render(request, 'my_reports.html')
+    reports_with_files = []
+    user = request.user
+    reports = Report.objects.filter(user=user)
+
+    for report in reports:
+        s3_files = report.s3_files.all()
+        presigned_urls = [
+            (file.s3_key.split('/')[-1], generate_presigned_url(file.s3_key))
+            for file in s3_files
+        ]
+        reports_with_files.append({
+            'report': report,
+            'files': presigned_urls  # This could be an empty list if no files are associated
+        })
+
+    context = {
+        'reports_with_files': reports_with_files
+        }
+
+    return render(request, 'my_reports.html', context)
 
 def anonymous_home(request):
     if request.user.is_authenticated:

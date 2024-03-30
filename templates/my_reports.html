@@ -1,6 +1,8 @@
 {% extends "base.html" %}
-{% block content %}
 
+{% load myapp_filters %}
+
+{% block content %}
 <style>
     .myReportsContainer .reportBox {
         background-color: #F0F0F0;
@@ -17,7 +19,36 @@
         <h1>My Reports</h1>
     </div>
     <div class="reportBox mt-2">
-        
+        {% for report_with_files in reports_with_files %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Report Details</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Report ID: <a href="{% url 'report_detail' report_with_files.report.report_uuid %}">{{ report_with_files.report.report_uuid }}</a></h6>
+                <p class="card-text"><strong>Status:</strong> {{ report_with_files.report.get_status_display }}</p>
+                
+                {% if report_with_files.files %}
+                <div class="mb-2">
+                    <strong>Files:</strong>
+                    <ul>
+                    {% for file_name, presigned_url in report_with_files.files %}
+                        <li>
+                            {% if file_name|lower|endswith:".jpg" or file_name|lower|endswith:".jpeg" %}
+                            Jpg image attached. Please view detail to see file.
+                            {% elif file_name|lower|endswith:".pdf" %}
+                            Pdf file attached. Please view detail to see file.
+                            {% else %}
+                            Text file attached. Please view detail to see file.
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                    </ul>
+                </div>
+                {% else %}
+                <p>No files attached.</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
     </div>
 </div>
 {% endblock %}
