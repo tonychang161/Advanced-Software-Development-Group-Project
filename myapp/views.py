@@ -70,7 +70,7 @@ def report_detail(request, report_uuid):
 
 def view_reports(request):
     reports_with_files = []
-    reports = Report.objects.all()
+    reports = Report.objects.all().order_by('-date_made')
 
     for report in reports:
         s3_files = report.s3_files.all()
@@ -92,7 +92,7 @@ def view_reports(request):
 def my_reports(request):
     reports_with_files = []
     user = request.user
-    reports = Report.objects.filter(user=user)
+    reports = Report.objects.filter(user=user).order_by('-date_made')
 
     for report in reports:
         s3_files = report.s3_files.all()

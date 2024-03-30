@@ -24,8 +24,10 @@
             <div class="card-body">
                 <h5 class="card-title">Report Details</h5>
                 <h6 class="card-subtitle mb-2 text-muted">Report ID: {{ report_with_files.report.report_uuid }}</a></h6>
+                <p class="card-text"><strong>Made:</strong> {{ report_with_files.report.date_made }}</p>
                 <p class="card-text"><strong>Status:</strong> {{ report_with_files.report.get_status_display }}</p>
-                
+                <p><strong>Description:</strong> {{ report_with_files.report.description }}</p>
+
                 {% if report_with_files.files %}
                 <div class="mb-2">
                     <strong>Files:</strong>
