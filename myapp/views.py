@@ -70,7 +70,7 @@ def report_detail(request, report_uuid):
 
 def view_reports(request):
     reports_with_files = []
-    reports = Report.objects.all()
+    reports = Report.objects.all().order_by('-date_made')
 
     for report in reports:
         s3_files = report.s3_files.all()
@@ -83,10 +83,40 @@ def view_reports(request):
             'files': presigned_urls  # This could be an empty list if no files are associated
         })
 
-    return render(request, 'view_reports.html', {'reports_with_files': reports_with_files})
+    context = {
+        'reports_with_files': reports_with_files
+        }
+
+    return render(request, 'view_reports.html', context)
 
 def my_reports(request):
-    return render(request, 'my_reports.html')
+    reports_with_files = []
+    user = request.user
+    reports = Report.objects.filter(user=user).order_by('-date_made')
+
+    for report in reports:
+        s3_files = report.s3_files.all()
+        presigned_urls = [
+            (file.s3_key.split('/')[-1], generate_presigned_url(file.s3_key))
+            for file in s3_files
+        ]
+        reports_with_files.append({
+            'report': report,
+            'files': presigned_urls  # This could be an empty list if no files are associated
+        })
+
+    context = {
+        'reports_with_files': reports_with_files
+        }
+
+    return render(request, 'my_reports.html', context)
+
+
+def delete_report(request, report_uuid):
+    report = Report.objects.get(report_uuid=report_uuid)
+    report.delete()
+    return HttpResponseRedirect(reverse('my_reports'))
+
 
 def anonymous_home(request):
     if request.user.is_authenticated:
@@ -100,7 +130,7 @@ def upload_success(request):
 def report(request):
     if request.method == 'POST':
         print("Form is being submitted")
-        form = ReportForm(request.POST, request.FILES)
+        form = ReportForm(request.POST, request.FILES, user=request.user)
         if form.is_valid():
             print("Form is valid")
             report_instance = form.save(commit=False)
@@ -127,7 +157,7 @@ def report(request):
             else:
                 return HttpResponseRedirect(reverse("upload_success"))
     else:
-        form = ReportForm()
+        form = ReportForm(user=request.user)
 
     return render(request, "report.html", {'form': form})
 

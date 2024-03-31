@@ -19,6 +19,17 @@ class ReportForm(forms.ModelForm):
     class Meta:
         model = Report
         fields = ['description']
+
+    def __init__(self, *args, **kwargs):
+        self.user = kwargs.pop('user', None)
+        super().__init__(*args, **kwargs)
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        instance.user = self.user
+        if commit:
+            instance.save()
+        return instance
     
     # def clean_file(self):
     #     file = self.cleaned_data.get('file', False)
