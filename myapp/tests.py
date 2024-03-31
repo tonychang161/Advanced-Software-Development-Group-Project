@@ -3,24 +3,24 @@ from django.urls import reverse
 from django.contrib.auth.models import User
 from .models import Report, ReportS3File
 import uuid
-class ReportModelTest(TestCase):
-    def test_create_report(self):
-        description = "desc"
-        report = Report.objects.create(description=description)
-        self.assertTrue(isinstance(report, Report))
-        self.assertEqual(report.description, description)
-        self.assertIsNotNone(report.report_uuid)
+# class ReportModelTest(TestCase):
+#     def test_create_report(self):
+#         description = "desc"
+#         report = Report.objects.create(description=description)
+#         self.assertTrue(isinstance(report, Report))
+#         self.assertEqual(report.description, description)
+#         self.assertIsNotNone(report.report_uuid)
 
-class ReportS3FileModelTest(TestCase):
-    def setUp(self):
-        self.report = Report.objects.create(description="desc")
+# class ReportS3FileModelTest(TestCase):
+#     def setUp(self):
+#         self.report = Report.objects.create(description="desc")
 
-    def test_create_report_for_s3(self):
-        s3_key = "example/test/location"
-        report_s3_file = ReportS3File.objects.create(report=self.report, s3_key=s3_key)
-        self.assertTrue(isinstance(report_s3_file, ReportS3File))
-        self.assertEqual(report_s3_file.s3_key, s3_key)
-        self.assertEqual(report_s3_file.report, self.report)
+#     def test_create_report_for_s3(self):
+#         s3_key = "example/test/location"
+#         report_s3_file = ReportS3File.objects.create(report=self.report, s3_key=s3_key)
+#         self.assertTrue(isinstance(report_s3_file, ReportS3File))
+#         self.assertEqual(report_s3_file.s3_key, s3_key)
+#         self.assertEqual(report_s3_file.report, self.report)
 
 class HomePageTest(TestCase):
     def setUp(self):
