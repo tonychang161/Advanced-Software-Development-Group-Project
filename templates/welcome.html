@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .welcomeTitle {
+        width: 355px;
+        background: #E0E0E0;
+        padding: 20px 20px;
+        border-radius: 15px;
+        z-index: 0;
+    }
+
+    .welcomeCaption {
+        z-index: 0;
+    }
+
+    .welcomeButtons {
+        width: 191px;
+        background: #d2d2d2;
+        padding: 4px 4px;
+        border-radius: 10px;
+        position: absolute;
+        top:4px;
+        left:1030px;
+        z-index: 1;
+    }
+</style>
+
+<main class="d-flex flex-column align-items-center">
+    <div class="welcomeTitle text-center mt-1 mb-1">
+      <h1 class="display-3 fw-bold">Shout 📣</h1>
+    </div>
+    <div class="welcomeCaption text-center mb-5">
+      <p class="text-secondary" style="max-width: 400px;">
+        The secure platform for speaking up. Anonymously report wrongdoings. Make your voice heard.
+      </p>
+    </div>
+</main>
+<div class="welcomeButtons d-flex">
+    <div class="welcomeLoginButton align-items-center" style="margin-right: 1%; text-align: center;">
+        <a href="/accounts/login/" class="btn btn-dark text-white" style="height: 40px; width: 90px;">
+            Login
+        </a>
+    </div>
+    <div class="welcomeSignUpButton" style="text-align: center; align-items: center">
+        <a href="/accounts/signup/" class="btn py-2" style="height: 40px; width: 90px; border-color: #e5e7eb; color: #000; background-color: #fff;">
+            Sign Up
+        </a>
+    </div>
+</div>
+{% endblock %}

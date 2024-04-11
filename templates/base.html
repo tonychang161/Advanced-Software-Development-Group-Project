@@ -10,32 +10,32 @@
 </head>
 <body class="d-flex flex-column" style="min-height: 100vh;">
     <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <a class="navbar-brand" href="#">Shout</a>
+        <nav class="navbar navbar-expand-lg navbar-light" style="background: #000000;">
+            <a class="navbar-brand" href="{% url 'welcome' %}" style="color: rgb(202, 202, 202)">Shout</a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item active">
-                        <a class="nav-link" href="/">Home <span class="sr-only">(current)</span></a>
+                        <a class="nav-link" href="/" style="color: white">Home <span class="sr-only">(current)</span></a>
                     </li>
                     {% if user.is_authenticated %}
                     <li class="nav-item">
                         <form action="{% url 'my_reports' %}" method="post">
                             {% csrf_token %}
-                            <button type="submit" class="btn btn-link nav-link">My Reports</button>
+                            <button type="submit" class="btn btn-link nav-link" style="color: white">My Reports</button>
                         </form>
                     </li>
                     <li class="nav-item">
                         <form action="{% url 'account_logout' %}" method="post">
                             {% csrf_token %}
-                            <button type="submit" class="btn btn-link nav-link">Logout</button>
+                            <button type="submit" class="btn btn-link nav-link" style="color: white">Logout</button>
                         </form>
                     </li>
                     {% else %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'account_login' %}">Login</a>
+                        <a class="nav-link" href="{% url 'account_login' %}" style="color: white">Login</a>
                     </li>
                     {% endif %}
                 </ul>

@@ -14,6 +14,11 @@ from .s3bucket import upload, generate_presigned_url
 from .forms import ReportResolveForm
 
 
+def welcome(request):
+    if request.user.is_authenticated:
+        return redirect('home')
+    return render(request, 'welcome.html')
+
 @login_required
 def home(request):
     # Get the user's first name and last name

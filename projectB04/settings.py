@@ -32,6 +32,7 @@ ACCOUNT_FORMS = {'signup': 'myapp.forms.CustomSignupForm'}
 
 ACCOUNT_ADAPTER = 'myapp.adapter.CustomAccountAdapter'
 SOCIALACCOUNT_ADAPTER = 'myapp.adapter.CustomSocialAccountAdapter'
+SOCIALACCOUNT_LOGIN_ON_GET=True
 
 ACCOUNT_AUTHENTICATION_METHOD = 'email'
 
@@ -160,7 +161,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/New_York'
 
 USE_I18N = True
 
