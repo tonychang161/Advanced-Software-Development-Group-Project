@@ -9,15 +9,12 @@ import random
 def populate_profile(request, user, **kwargs):
     sociallogin = kwargs.get('sociallogin', None)
     if sociallogin:
-        # Assuming sociallogin.account.extra_data contains the necessary info
         user.first_name = sociallogin.account.extra_data.get('first_name', user.first_name)
         user.last_name = sociallogin.account.extra_data.get('last_name', user.last_name)
         
-        # Generate a username using the first_name and a sequence of 5 random digits
         random_digits = random.randint(10000, 99999)
         new_username = f"{user.first_name}{random_digits}"
         
-        # Ensure the new username is unique
         while User.objects.filter(username=new_username).exists():
             random_digits = random.randint(10000, 99999)
             new_username = f"{user.first_name}{random_digits}"

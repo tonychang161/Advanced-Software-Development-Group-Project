@@ -21,12 +21,10 @@ def welcome(request):
 
 @login_required
 def home(request):
-    # Get the user's first name and last name
     user_first_name = request.user.first_name
     user_last_name = request.user.last_name
     username = request.user.username
 
-    # Prepare the context
     context = {
         'user_first_name': user_first_name,
         'user_last_name': user_last_name,
@@ -64,13 +62,15 @@ def report_detail(request, report_uuid):
     if report.status == 'New':
         report.status = 'In Progress'
         report.save()
+
     files = ReportS3File.objects.filter(report=report)
     presigned_urls = [(file, generate_presigned_url(file.s3_key)) for file in files]
     context = {
         'report': report,
         'presigned_urls': presigned_urls,
+        'form': form
     }
-    context['form'] = form
+    
     return render(request, 'report_detail.html', context)
 
 def view_reports(request):
@@ -85,7 +85,7 @@ def view_reports(request):
         ]
         reports_with_files.append({
             'report': report,
-            'files': presigned_urls  # This could be an empty list if no files are associated
+            'files': presigned_urls 
         })
 
     context = {
@@ -107,7 +107,7 @@ def my_reports(request):
         ]
         reports_with_files.append({
             'report': report,
-            'files': presigned_urls  # This could be an empty list if no files are associated
+            'files': presigned_urls  
         })
 
     context = {
@@ -130,7 +130,7 @@ def delete_report(request, report_uuid):
 
 def anonymous_home(request):
     if request.user.is_authenticated:
-        return redirect('home')  # Redirect authenticated users to the main home page
+        return redirect('home')
     return render(request, 'anonymous_home.html')
 
 def upload_success(request):
@@ -177,14 +177,3 @@ def mark_as_resolved(request, report_uuid):
     report.status = 'Resolved'
     report.save()
     return redirect('report_detail', report_uuid=report_uuid)
-# from django.contrib.auth import logout
-
-# def custom_logout(request):
-#     logout(request)
-#     return render(request, "account/logout.html")
-
-# from django.shortcuts import redirect
-
-# def direct_google_login(request):
-#     # Redirect to the 'socialaccount_signup' URL for Google
-#     return redirect('socialaccount_signup', sociallogin='google')
