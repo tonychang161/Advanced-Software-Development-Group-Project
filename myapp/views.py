@@ -35,7 +35,7 @@ def home(request):
 
     return render(request, 'myapp/home.html', context)
 
-@staff_member_required
+@staff_member_required(login_url='/access_forbidden')
 def admin_home(request):
     # reports = Report.objects.all().order_by('-id')  # Assuming you want the newest reports first
     # for report in reports:
@@ -47,7 +47,7 @@ def admin_home(request):
     
     return render(request, 'admin_home.html')
 
-@staff_member_required
+@staff_member_required(login_url='/access_forbidden')
 def report_detail(request, report_uuid):
     report = get_object_or_404(Report, report_uuid=report_uuid)
     if request.method == 'POST':
@@ -73,6 +73,7 @@ def report_detail(request, report_uuid):
     
     return render(request, 'report_detail.html', context)
 
+@staff_member_required(login_url='/access_forbidden')
 def view_reports(request):
     reports_with_files = []
     reports = Report.objects.all().order_by('-date_made')
@@ -178,3 +179,6 @@ def mark_as_resolved(request, report_uuid):
     report.status = 'Resolved'
     report.save()
     return redirect('report_detail', report_uuid=report_uuid)
+
+def no_access(request):
+    return render(request, '403_no_access.html')
