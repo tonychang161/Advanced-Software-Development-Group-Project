@@ -52,14 +52,15 @@
 </style>
 
 <div class="signUpContainer">
-    <div class="social-signup">
-        <h2>{% trans "Sign Up with" %}</h2>
-        {% get_providers as socialaccount_providers %}
-        {% for provider in socialaccount_providers %}
-            <a href="{% provider_login_url provider.id method="oauth2" %}" class="btn btn-outline-secondary">Sign up with {{ provider.name }}</a>
-        {% endfor %}
-    </div>
-    {% trans "or" %}
+    <h4>Sign up with:</h4>
+    {% load socialaccount %}
+    {% get_providers as socialaccount_providers %}
+    {% for provider in socialaccount_providers %}
+        <a href="{% provider_login_url provider.id method="oauth2" %}" class="btn btn-secondary">Login with {{ provider.name }}</a>
+    {% endfor %}
+    <hr>
+    <h4>or</h4>
+    <p>
     <form method="post" action="{% url 'account_signup' %}">
         {% csrf_token %}
         {{ form.non_field_errors }}
@@ -88,6 +89,7 @@
         <div class="form-group">
             {{ form.password2.label_tag }} <input type="password" name="{{ form.password2.html_name }}" id="{{ form.password2.id_for_label }}" class="form-control" />
             {{ form.password2.errors }}
+            <hr>
         </div>
 
         <div class="button-group">

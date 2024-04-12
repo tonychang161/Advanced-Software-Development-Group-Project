@@ -1,22 +1,35 @@
 {% extends "base.html" %}
 {% load static socialaccount %}
+
 {% block content %}
-
-
 <style>
     .loginContainer {
-        width: 500px;
-        background: #E0E0E0;
-        padding: 30px 40px;
-        border-radius: 10px;
-        margin-left: auto;
-        margin-right: auto;
+        width: 400px;
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        margin: 40px auto;
         text-align: center;
+    }
+    .btn-primary, .btn-warning, .btn-outline-primary, .btn-secondary {
+        margin-top: 5px; 
+        width: 100%; 
+    }
+    .btn-outline-primary {
+        color: #007bff;
+        border-color: #007bff;
+    }
+    input[type="password"], input[type="text"], input[type="email"] {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
     }
 </style>
 
 <div class="loginContainer mt-5">
-    <form style = "max-width:300px;margin:auto" method="post" action="{% url 'account_login' %}">
+    <form style="max-width:300px; margin:auto;" method="post" action="{% url 'account_login' %}">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit" class="btn btn-primary">Log In</button>
