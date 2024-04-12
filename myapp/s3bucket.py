@@ -22,6 +22,11 @@ def upload(file, key):
     except Exception as e:
         print(e)
         return False
+    
+def delete_file(s3_key):
+    s3 = boto3.resource('s3')
+    bucket_name = settings.AWS_STORAGE_BUCKET_NAME
+    s3.Object(settings.AWS_STORAGE_BUCKET_NAME, s3_key).delete()
 
 def generate_presigned_url(key):
     url = s3.generate_presigned_url('get_object',

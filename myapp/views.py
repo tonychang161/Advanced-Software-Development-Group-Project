@@ -10,7 +10,7 @@ from myapp.forms import ReportForm
 from django.contrib.admin.views.decorators import staff_member_required
 from django.views.decorators.csrf import csrf_protect
 from .models import Report, ReportS3File
-from .s3bucket import upload, generate_presigned_url
+from .s3bucket import upload, generate_presigned_url, delete_file
 from .forms import ReportResolveForm
 
 
@@ -118,7 +118,12 @@ def my_reports(request):
 
 
 def delete_report(request, report_uuid):
-    report = Report.objects.get(report_uuid=report_uuid)
+    report = get_object_or_404(Report, report_uuid=report_uuid)
+    
+    # Delete associated S3 files
+    for s3_file in report.s3_files.all():
+        delete_file(s3_file.s3_key)
+    
     report.delete()
     return HttpResponseRedirect(reverse('my_reports'))
 
