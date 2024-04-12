@@ -6,13 +6,24 @@
     .welcomeTitle {
         width: 355px;
         background: #E0E0E0;
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
         padding: 20px 20px;
         border-radius: 15px;
-        z-index: 0;
+        z-index: auto;
+        animation-duration: 2s;
+        animation-name: slidein;
     }
 
     .welcomeCaption {
-        z-index: 0;
+        z-index: auto;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .welcomeAnonymousReport {
+        z-index: auto;
     }
 
     .welcomeButtons {
@@ -25,13 +36,40 @@
         left:1030px;
         z-index: 1;
     }
+
+    #welcomeBackDrop {
+        background: rgba(81, 78, 78, .5);
+        position: absolute;
+        top: 0px;
+        bottom: 0px;
+        left: 0px;
+        right: 0px;
+        z-index: 2;
+    }
+
+    #pop-up {
+        text-align: center;
+        background: #ffffff;
+        border:1px solid black;
+        width: 1000px;
+        word-wrap:break-word;
+        padding: 30px 20px;
+        border-radius: 10px;
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+        top: -140px;
+        z-index: 3;
+        filter: blur(0px);
+    }
+
 </style>
 
-<main class="d-flex flex-column align-items-center">
+<main class="d-flex flex-column">
     <div class="welcomeTitle text-center mt-1 mb-1">
       <h1 class="display-3 fw-bold">Shout 📣</h1>
     </div>
-    <div class="welcomeCaption text-center mb-5">
+    <div class="welcomeCaption text-center mb-2">
       <p class="text-secondary" style="max-width: 400px;">
         The secure platform for speaking up. Anonymously report wrongdoings. Make your voice heard.
       </p>
@@ -49,4 +87,35 @@
         </a>
     </div>
 </div>
+<div class="welcomeAnonymousReport" style="text-align: center;">
+    <a href="{% url 'anonymous_home' %}" class="btn btn-warning">Submit a Report Anonymously</a>
+</div>
+
+<div id="welcomeBackDrop">
+    Yo what is up
+</div>
+
+<div id="pop-up">
+    <div id="notAWebsite" style="font-size: 60px; 
+                    font-weight: bold;">
+        This is for a school project and
+            is not an actual website.
+    </div>
+    <br>
+    <button onclick="pop_up_click()">
+        Click to Continue
+    </button>
+    <script type="text/javascript">
+        function pop_up_click() {
+            let welcomePopUp =
+                document.getElementById("pop-up");
+            welcomePopUp.remove();
+            let welcomeBackDrop =
+                document.getElementById("welcomeBackDrop");
+            welcomeBackDrop.remove();
+        }
+    </script>
+</div>
+
+
 {% endblock %}
