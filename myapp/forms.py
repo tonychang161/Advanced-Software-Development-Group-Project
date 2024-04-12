@@ -26,7 +26,12 @@ class ReportForm(forms.ModelForm):
 
     def save(self, commit=True):
         instance = super().save(commit=False)
-        instance.user = self.user
+
+        if self.user and self.user.is_authenticated:
+            instance.user = self.user
+        else:
+            instance.user = None
+
         if commit:
             instance.save()
         return instance

@@ -147,6 +147,12 @@ def report(request):
             report_instance.description = form.cleaned_data["description"]
             report_instance.save()
 
+            if request.user.is_authenticated:
+                report_instance.user = request.user
+            else:
+                report_instance.user = None
+            report_instance.save()
+     
             upload_success = True
             for file in request.FILES.getlist("files"):
                 file_name = str(file)
