@@ -7,9 +7,34 @@
     .myReportsContainer .reportBox {
         background-color: #F0F0F0;
         width: 1200px;
-        height: 400px;
         margin-left: auto;
         margin-right: auto;
+        background: rgb(204, 198, 198);
+        padding: 8px 8px;
+        border-radius: 8px;
+    }
+
+    .myReportsContainer .reportBox .card .reportMade {
+        background-color: #F0F0F0;
+        padding: 8px 8px;
+        border-radius: 8px;
+        display: inline-block;
+        
+    }
+
+    .myReportsContainer .reportBox .card .reportStatus {
+        background-color: #F0F0F0;
+        padding: 8px 8px;
+        border-radius: 8px;
+        display: inline-block;
+    }
+
+    .myReportsContainer .reportBox .card .reportDescription {
+        background-color: #F0F0F0;
+        padding: 8px 8px;
+        border-radius: 8px;
+        position: relative;
+        top: 13px;
     }
 
 </style>
@@ -22,11 +47,12 @@
         {% for report_with_files in reports_with_files %}
         <div class="card mb-3">
             <div class="card-body">
-                <h5 class="card-title">Report Details</h5>
-                <h6 class="card-subtitle mb-2 text-muted">Report ID: {{ report_with_files.report.report_uuid }}</a></h6>
-                <p class="card-text"><strong>Made:</strong> {{ report_with_files.report.date_made }}</p>
-                <p class="card-text"><strong>Status:</strong> {{ report_with_files.report.get_status_display }}</p>
-                <p><strong>Description:</strong> {{ report_with_files.report.description }}</p>
+                <h4 class="card-title">Report Details</h4>
+                <h6 class="card-subtitle text-muted mb-2">Report ID: {{ report_with_files.report.report_uuid }}</a></h6>
+                <p class="reportMade card-text"><strong>Made:</strong> {{ report_with_files.report.date_made }}</p>
+                <p class="reportStatus card-text"><strong>Status:</strong> {{ report_with_files.report.get_status_display }}</p>
+                <hr>
+                <p class="reportDescription"><strong>Description:</strong> {{ report_with_files.report.description }}</p>
 
                 {% if report_with_files.files %}
                 <div class="mb-2">

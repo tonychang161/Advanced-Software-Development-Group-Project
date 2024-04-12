@@ -33,7 +33,7 @@
         border-radius: 10px;
         position: absolute;
         top:4px;
-        left:1030px;
+        right: 18px;
         z-index: 1;
     }
 
@@ -47,26 +47,14 @@
         z-index: 2;
     }
 
-    #pop-up {
-        text-align: center;
-        background: #ffffff;
-        border:1px solid black;
-        width: 1000px;
-        word-wrap:break-word;
-        padding: 30px 20px;
-        border-radius: 10px;
-        margin-left: auto;
-        margin-right: auto;
-        position: relative;
-        top: -140px;
-        z-index: 3;
-        filter: blur(0px);
+    .container {
+        padding: 40px 40px;
     }
 
 </style>
 
 <main class="d-flex flex-column">
-    <div class="welcomeTitle text-center mt-1 mb-1">
+    <div class="welcomeTitle text-center mt-3 mb-1">
       <h1 class="display-3 fw-bold">Shout 📣</h1>
     </div>
     <div class="welcomeCaption text-center mb-2">
@@ -91,31 +79,31 @@
     <a href="{% url 'anonymous_home' %}" class="btn btn-warning">Submit a Report Anonymously</a>
 </div>
 
-<div id="welcomeBackDrop">
-    Yo what is up
-</div>
-
-<div id="pop-up">
-    <div id="notAWebsite" style="font-size: 60px; 
-                    font-weight: bold;">
-        This is for a school project and
-            is not an actual website.
+<div class="container mt-2">
+    <div class="jumbotron">
+        <div class="row">
+            <div class="col-md-4">
+                <h2>AI Ethics</h2>
+                <p>Learn about the importance of ethics in artificial intelligence and how it impacts society.</p>
+            </div>
+            <div class="col-md-4">
+                <h2>Data Misuse</h2>
+                <p>Understand the risks of data misuse and how to identify potential violations.</p>
+            </div>
+            <div class="col-md-4">
+                <h2>Cybersecurity</h2>
+                <p>Discover the importance of cybersecurity in protecting data and privacy in the digital age.</p>
+            </div>
+        </div>
+        <hr>
+        <div id="notAWebsite" style="font-size: 25px; 
+                    font-weight: bold; text-align: center; 
+                    background: #e17373; width: 670px;
+                    margin-left: auto; margin-right: auto;
+                    border-radius: 5px;">
+            This is for a school project and
+                is not an actual website.
+        </div>
     </div>
-    <br>
-    <button onclick="pop_up_click()">
-        Click to Continue
-    </button>
-    <script type="text/javascript">
-        function pop_up_click() {
-            let welcomePopUp =
-                document.getElementById("pop-up");
-            welcomePopUp.remove();
-            let welcomeBackDrop =
-                document.getElementById("welcomeBackDrop");
-            welcomeBackDrop.remove();
-        }
-    </script>
 </div>
-
-
 {% endblock %}

@@ -1,5 +1,37 @@
 {% extends "base.html" %}
 {% block content %}
+
+<style>
+    .container .reportSubmission {
+        text-align: center;
+        width: 435px;
+        position: relative;
+        margin-right: auto;
+    }
+
+    .container .backgroundSubmission {
+        background: rgb(228, 222, 222);
+        padding: 5px 5px;
+        border-radius: 8px;
+    }
+
+    .container .backgroundSubmission .descriptionSubmission {
+        background: rgb(142, 138, 138);
+        padding: 5px 5px;
+        border-radius: 8px;
+    }
+
+    .container .backgroundSubmission .uploadSubmission {
+        background: rgb(142, 138, 138);
+        padding: 5px 5px;
+        border-radius: 8px;
+    }
+
+    .container .backgroundSubmission .uploadSubmission .uploadFileForm {
+        height: 44px;
+    }
+</style>
+
 <div class="container mt-5">
     <form action="{% url 'report' %}"
           method="post"
@@ -7,34 +39,37 @@
           id="reportForm">
         {% csrf_token %}
         <fieldset>
-            <legend class="mb-4">
+            <legend class="reportSubmission mb-4 bg-light rounded shadow p-1">
                 <h1>Report Submission</h1>
             </legend>
-            <div class="mb-3">
-                <label for="description" class="form-label">Description</label>
-                <textarea class="form-control"
-                          name="description"
-                          id="description"
-                          rows="3"
-                          placeholder="Describe your report"></textarea>
-            </div>
-            <div class="mb-3">
-                <label for="file" class="form-label">Upload file</label>
-                <input type="file"
-                       class="form-control"
-                       name="files"
-                       id="file"
-                       accept=".txt,.pdf,.jpg,.jpeg"
-                       multiple>
-            </div>
-            <div id="loadingSpinner" class="text-center" style="display: none;">
-                <div class="spinner-border" role="status">
+            <div class="backgroundSubmission">
+                <div class="descriptionSubmission mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control"
+                            name="description"
+                            id="description"
+                            rows="3"
+                            placeholder="Describe your report"></textarea>
                 </div>
+                <div class="uploadSubmission mb-3">
+                    <label for="file" class="form-label">Upload File</label>
+                    <input type="file"
+                        class="uploadFileForm form-control"
+                        name="files"
+                        id="file"
+                        accept=".txt,.pdf,.jpg,.jpeg"
+                        multiple>
+                </div>
+                <div id="loadingSpinner" class="text-center" style="display: none;">
+                    <div class="spinner-border" role="status">
+                    </div>
+                </div>
+                <input type="submit" value="Submit" class="btn btn-default btn-danger">
             </div>
-            <input type="submit" value="Submit" class="btn btn-outline-danger">
         </fieldset>
     </form>
 </div>
+
 <script>
 document.getElementById('reportForm').addEventListener('submit', function() {
     document.getElementById('loadingSpinner').style.display = 'block';
