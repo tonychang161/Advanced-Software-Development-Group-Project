@@ -45,11 +45,9 @@ class ReportForm(forms.ModelForm):
 class ReportResolveForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super(ReportResolveForm, self).__init__(*args, **kwargs)
-        if self.instance.pk: 
-            if self.instance.status in ['in_progress', 'resolved']:
-                self.fields['status'].choices = [
-                    choice for choice in self.fields['status'].choices if choice[0] != 'new'
-                ]
+        self.fields['status'].choices = [
+            choice for choice in self.fields['status'].choices if choice[0] != 'new'
+        ]
     class Meta:
         model = Report
         fields = ['status', 'notes']
