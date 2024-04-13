@@ -187,3 +187,6 @@ def mark_as_resolved(request, report_uuid):
 
 def no_access(request):
     return render(request, '403_no_access.html')
+
+def resources(request):
+    return render(request, 'resources.html')
