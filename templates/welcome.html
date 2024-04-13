@@ -2,7 +2,51 @@
 
 {% block content %}
 
-<style>
+<main class="d-flex flex-column align-items-center justify-content-center text-center vh-100">
+  <div class="mt-auto" style="padding-top: 100px;">
+    <h1 class="display-3 fw-bold">Shout 📣</h1>
+    <p class="text-secondary" style="max-width: 400px;">
+      The secure platform for speaking up. Anonymously report wrongdoings. Make your voice heard.
+    </p>
+  </div>
+  <div class="container my-auto">
+    <div class="jumbotron">
+      <div class="row">
+        <div class="col-md-4">
+          <h2>AI Ethics</h2>
+          <p>Learn about the importance of ethics in artificial intelligence and how it impacts society.</p>
+        </div>
+        <div class="col-md-4">
+          <h2>Data Misuse</h2>
+          <p>Understand the risks of data misuse and how to identify potential violations.</p>
+        </div>
+        <div class="col-md-4">
+          <h2>Cybersecurity</h2>
+          <p>Discover the importance of cybersecurity in protecting data and privacy in the digital age.</p>
+        </div>
+      </div>
+      <hr>
+      <p>See something that concerns you? Let us know.</p>
+      <div class="d-flex justify-content-center">
+        <a href="/accounts/login/" class="btn btn-dark text-white py-2 d-inline-flex justify-content-center align-items-center mr-2" style="height: 36px;">
+          Login
+        </a>
+        <a href="/accounts/signup/" class="btn border border-2 py-2 d-inline-flex justify-content-center align-items-center" style="height: 36px; border-color: #e5e7eb; color: #000; background-color: #fff;">
+          Sign Up
+        </a>
+      </div>
+      <div class="d-flex justify-content-center mt-3">
+        <a href="{% url 'anonymous_home' %}" class="btn btn-warning">Submit a Report Anonymously</a>
+      </div>
+    </div>
+  </div>
+  <div class="alert alert-danger mt-auto" role="alert">
+    This is a school project for CS3240 at UVA. This is not a real whistleblower application website.
+  </div>
+</main>
+
+      
+<!-- <style>
     .welcomeTitle {
         width: 355px;
         background: #E0E0E0;
@@ -115,7 +159,7 @@
             welcomeBackDrop.remove();
         }
     </script>
-</div>
+</div> -->
 
 
 {% endblock %}
