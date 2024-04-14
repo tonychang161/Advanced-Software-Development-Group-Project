@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2 class="my-4">Community Feed</h2>
+    {% if public_reports %}
+        <div class="row">
+            {% for report in public_reports %}
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ report.description|truncatechars:50 }}</h5>
+                            <p class="card-text">{{ report.notes }}</p>
+                            <p class="card-text"><small class="text-muted">Reported on {{ report.date_made|date:"F d, Y" }}</small></p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No public reports available.</p>
+    {% endif %}
+</div>
+{% endblock %}

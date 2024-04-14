@@ -16,9 +16,11 @@ class CustomSignupForm(SignupForm):
     
 
 class ReportForm(forms.ModelForm):
+    allow_public_view = forms.BooleanField(required=False, label='Allow public viewing of this report')
+
     class Meta:
         model = Report
-        fields = ['description']
+        fields = ['description', 'allow_public_view']
 
     def __init__(self, *args, **kwargs):
         self.user = kwargs.pop('user', None)

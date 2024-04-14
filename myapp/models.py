@@ -34,6 +34,7 @@ class Report(models.Model):
     description = models.TextField(max_length=300)
     status = models.CharField(max_length=32, choices=STATUSES, default='New')
     notes = models.TextField(blank=True, null=True)
+    allow_public_view = models.BooleanField(default=False)
 
     def __str__(self):
         if self.user:

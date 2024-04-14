@@ -140,12 +140,13 @@ def upload_success(request):
 @csrf_protect
 def report(request):
     if request.method == 'POST':
-        print("Form is being submitted")
         form = ReportForm(request.POST, request.FILES, user=request.user)
         if form.is_valid():
-            print("Form is valid")
             report_instance = form.save(commit=False)
             report_instance.description = form.cleaned_data["description"]
+            report_instance.save()
+
+            report_instance.allow_public_view = form.cleaned_data["allow_public_view"]
             report_instance.save()
 
             if request.user.is_authenticated:
@@ -190,3 +191,10 @@ def no_access(request):
 
 def resources(request):
     return render(request, 'resources.html')
+
+def feed(request):
+    public_reports = Report.objects.filter(allow_public_view=True, status='resolved').order_by('-date_made')
+    context = {
+        'public_reports': public_reports
+    }
+    return render(request, 'feed.html', context)

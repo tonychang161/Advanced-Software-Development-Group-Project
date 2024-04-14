@@ -37,5 +37,6 @@ urlpatterns = [
     path('my_reports/<uuid:report_uuid>/delete/', views.delete_report, name='delete_report'),
     path('access_forbidden/', views.no_access, name='access_forbidden'),
     path('resources/', views.resources, name='resources'),
+    path('feed/', views.feed, name='feed'),
 ]
 
