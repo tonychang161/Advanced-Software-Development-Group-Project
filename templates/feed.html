@@ -13,8 +13,7 @@
                 <div class="col-md-6">
                     <div class="card mb-4">
                         <div class="card-body">
-                            <h5 class="card-title">{{ report.description|truncatechars:50 }}</h5>
-                            <p class="card-text">{{ report.notes }}</p>
+                            <p class="card-title">{{ report.description}}</p>
                             <p class="card-text">
                                 <form method="post" action="{% url 'feed' %}">
                                     {% csrf_token %}
