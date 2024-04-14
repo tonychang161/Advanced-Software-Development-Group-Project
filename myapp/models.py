@@ -35,6 +35,7 @@ class Report(models.Model):
     status = models.CharField(max_length=32, choices=STATUSES, default='New')
     notes = models.TextField(blank=True, null=True)
     allow_public_view = models.BooleanField(default=False)
+    likes = models.ManyToManyField(User, related_name='liked_reports', blank=True)
 
     def __str__(self):
         if self.user:

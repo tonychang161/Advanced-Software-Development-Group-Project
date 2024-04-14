@@ -2,7 +2,11 @@
 
 {% block content %}
 <div class="container">
-    <h2 class="my-4">Community Feed</h2>
+    <h2 class="my-4">Public Feed</h2>
+    <div class="mb-3">
+        <a href="?sort_by=-date_made" class="btn btn-primary{% if sort_by == '-date_made' %} active{% endif %}">Newest</a>
+        <a href="?sort_by=likes" class="btn btn-primary{% if sort_by == 'likes' %} active{% endif %}">Most Liked</a>
+    </div>
     {% if public_reports %}
         <div class="row">
             {% for report in public_reports %}
@@ -11,6 +15,15 @@
                         <div class="card-body">
                             <h5 class="card-title">{{ report.description|truncatechars:50 }}</h5>
                             <p class="card-text">{{ report.notes }}</p>
+                            <p class="card-text">
+                                <form method="post" action="{% url 'feed' %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="report_id" value="{{ report.id }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">
+                                        {% if user in report.likes.all %}Unlike{% else %}Like{% endif %} ({{ report.likes.count }})
+                                    </button>
+                                </form>
+                            </p>
                             <p class="card-text"><small class="text-muted">Reported on {{ report.date_made|date:"F d, Y" }}</small></p>
                         </div>
                     </div>

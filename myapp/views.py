@@ -12,6 +12,7 @@ from django.views.decorators.csrf import csrf_protect
 from .models import Report, ReportS3File
 from .s3bucket import upload, generate_presigned_url, delete_file
 from .forms import ReportResolveForm
+from django.db.models import Count
 
 
 def welcome(request):
@@ -193,8 +194,24 @@ def resources(request):
     return render(request, 'resources.html')
 
 def feed(request):
-    public_reports = Report.objects.filter(allow_public_view=True, status='resolved').order_by('-date_made')
+    if request.method == 'POST':
+        report_id = request.POST.get('report_id')
+        report = get_object_or_404(Report, id=report_id)
+        
+        if report.likes.filter(id=request.user.id).exists():
+            report.likes.remove(request.user)
+        else:
+            report.likes.add(request.user)
+
+    sort_by = request.GET.get('sort_by', '-date_made')  # Default to sort by date descending
+    
+    if sort_by == 'likes':
+        public_reports = Report.objects.filter(allow_public_view=True, status='resolved').annotate(like_count=Count('likes')).order_by('-like_count')
+    else:
+        public_reports = Report.objects.filter(allow_public_view=True, status='resolved').order_by(sort_by)
+        
     context = {
-        'public_reports': public_reports
+        'public_reports': public_reports,
+        'sort_by': sort_by
     }
-    return render(request, 'feed.html', context)
+    return render(request, 'feed.html', context)    
