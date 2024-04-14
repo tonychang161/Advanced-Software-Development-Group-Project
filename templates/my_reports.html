@@ -18,23 +18,31 @@
         background-color: #F0F0F0;
         padding: 8px 8px;
         border-radius: 8px;
+        width: fit-content;
         display: inline-block;
-        
     }
 
     .myReportsContainer .reportBox .card .reportStatus {
         background-color: #F0F0F0;
         padding: 8px 8px;
         border-radius: 8px;
+        width: fit-content;
         display: inline-block;
+        top: -10px;
     }
 
     .myReportsContainer .reportBox .card .reportDescription {
         background-color: #F0F0F0;
-        padding: 8px 8px;
+        padding: 13px 8px;
         border-radius: 8px;
         position: relative;
-        top: 13px;
+        top: -19px;
+    }
+
+    .myReportsContainer .reportBox .card .reportAdminMessage {
+        background-color: #F0F0F0;
+        border-radius: 8px;
+        padding: 12px 8px .1px;
     }
 
 </style>
@@ -51,8 +59,8 @@
                 <h6 class="card-subtitle text-muted mb-2">Report ID: {{ report_with_files.report.report_uuid }}</a></h6>
                 <p class="reportMade card-text"><strong>Made:</strong> {{ report_with_files.report.date_made }}</p>
                 <p class="reportStatus card-text"><strong>Status:</strong> {{ report_with_files.report.get_status_display }}</p>
-                <hr>
-                <p class="reportDescription"><strong>Description:</strong> {{ report_with_files.report.description }}</p>
+                <hr style="top: -18px; position: relative;">
+                <p class="reportDescription mb-1"><strong>Description:</strong> {{ report_with_files.report.description }}</p>
 
                 {% if report_with_files.files %}
                 <div class="mb-2">
@@ -75,7 +83,9 @@
                 <p>No files attached.</p>
                 {% endif %}
                 {% if report_with_files.report.notes %}
-                <p>Message from admin: {{ report_with_files.report.notes }}<p>
+                <div class="reportAdminMessage mb-4">
+                    <p><strong>Message from admin:</strong> {{ report_with_files.report.notes }}<p></p>
+                </div>
                 {% endif %}
                 <form action="{% url 'delete_report' report_with_files.report.report_uuid %}" method="POST">
                     {% csrf_token %}
