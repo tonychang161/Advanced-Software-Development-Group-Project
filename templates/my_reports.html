@@ -7,65 +7,93 @@
     .myReportsContainer .reportBox {
         background-color: #F0F0F0;
         width: 1200px;
-        height: 400px;
         margin-left: auto;
         margin-right: auto;
+        background: rgb(204, 198, 198);
+        padding: 8px 8px;
+        border-radius: 8px;
+    }
+
+    .myReportsContainer .reportBox .card .reportMade {
+        background-color: #F0F0F0;
+        padding: 8px 8px;
+        border-radius: 8px;
+        width: fit-content;
+        display: inline-block;
+    }
+
+    .myReportsContainer .reportBox .card .reportStatus {
+        background-color: #F0F0F0;
+        padding: 8px 8px;
+        border-radius: 8px;
+        width: fit-content;
+        display: inline-block;
+        top: -10px;
+    }
+
+    .myReportsContainer .reportBox .card .reportDescription {
+        background-color: #F0F0F0;
+        padding: 13px 8px;
+        border-radius: 8px;
+        position: relative;
+        top: -19px;
+    }
+
+    .myReportsContainer .reportBox .card .reportAdminMessage {
+        background-color: #F0F0F0;
+        border-radius: 8px;
+        padding: 12px 8px .1px;
     }
 
 </style>
 
 <div class="myReportsContainer p-3">
-    <div class="bg-light rounded shadow p-1" style="max-width: 300px; text-align: center;">
+    <div class="bg-light rounded shadow p-1" style="max-width: 300px; text-align: center; border:1px solid rgb(227, 223, 223);">
         <h1>My Reports</h1>
     </div>
-    {% if reports_with_files|length != 0 %}
-        <div class="reportBox mt-2">
-            {% for report_with_files in reports_with_files %}
-            <div class="card mb-3">
-                <div class="card-body">
-                    <h5 class="card-title">Report Details</h5>
-                    <h6 class="card-subtitle mb-2 text-muted">Report ID: {{ report_with_files.report.report_uuid }}</a></h6>
-                    <p class="card-text"><strong>Made:</strong> {{ report_with_files.report.date_made }}</p>
-                    <p class="card-text"><strong>Status:</strong> {{ report_with_files.report.get_status_display }}</p>
-                    <p><strong>Description:</strong> {{ report_with_files.report.description }}</p>
+    <div class="reportBox mt-2">
+        {% for report_with_files in reports_with_files %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h4 class="card-title">Report Details</h4>
+                <h6 class="card-subtitle text-muted mb-2">Report ID: {{ report_with_files.report.report_uuid }}</a></h6>
+                <p class="reportMade card-text"><strong>Made:</strong> {{ report_with_files.report.date_made }}</p>
+                <p class="reportStatus card-text"><strong>Status:</strong> {{ report_with_files.report.get_status_display }}</p>
+                <hr style="top: -18px; position: relative;">
+                <p class="reportDescription mb-1"><strong>Description:</strong> {{ report_with_files.report.description }}</p>
 
-                    {% if report_with_files.files %}
-                    <div class="mb-2">
-                        <strong>Files:</strong>
-                        <ul>
-                        {% for file_name, presigned_url in report_with_files.files %}
-                            <li>
-                                {% if file_name|lower|endswith:".jpg" or file_name|lower|endswith:".jpeg" %}
-                                Jpg image attached. Please view detail to see file.
-                                {% elif file_name|lower|endswith:".pdf" %}
-                                Pdf file attached. Please view detail to see file.
-                                {% else %}
-                                Text file attached. Please view detail to see file.
-                                {% endif %}
-                            </li>
-                        {% endfor %}
-                        </ul>
-                    </div>
-                    {% else %}
-                    <p>No files attached.</p>
-                    {% endif %}
-                    {% if report_with_files.report.notes %}
-                    <p>Message from admin: {{ report_with_files.report.notes }}<p>
-                    {% endif %}
-                    <form action="{% url 'delete_report' report_with_files.report.report_uuid %}" method="POST">
-                        {% csrf_token %}
-                        <input class="btn btn-default btn-danger" type="submit" value="Delete Report"/>
-                    </form>
+                {% if report_with_files.files %}
+                <div class="mb-2">
+                    <strong>Files:</strong>
+                    <ul>
+                    {% for file_name, presigned_url in report_with_files.files %}
+                        <li>
+                            {% if file_name|lower|endswith:".jpg" or file_name|lower|endswith:".jpeg" %}
+                            Jpg image attached. Please view detail to see file.
+                            {% elif file_name|lower|endswith:".pdf" %}
+                            Pdf file attached. Please view detail to see file.
+                            {% else %}
+                            Text file attached. Please view detail to see file.
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                    </ul>
                 </div>
+                {% else %}
+                <p>No files attached.</p>
+                {% endif %}
+                {% if report_with_files.report.notes %}
+                <div class="reportAdminMessage mb-4">
+                    <p><strong>Message from admin:</strong> {{ report_with_files.report.notes }}<p></p>
+                </div>
+                {% endif %}
+                <form action="{% url 'delete_report' report_with_files.report.report_uuid %}" method="POST">
+                    {% csrf_token %}
+                    <input class="btn btn-default btn-danger" type="submit" value="Delete Report"/>
+                </form>
             </div>
-            {% endfor %}
         </div>
-    {% else %}
-        <div class="jumbotron">
-            <p>You have not made any reports yet</p>
-            <p>Click the button below to make a report</p>
-            <a href="{% url 'report' %}" class="btn btn-warning">Submit a Report</a>
-        </div>
-    {% endif %}
+        {% endfor %}
+    </div>
 </div>
 {% endblock %}

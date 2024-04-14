@@ -18,11 +18,17 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mr-auto">
                     <li class="nav-item active">
-                        <a class="nav-link" href="/" style="color: white">Home <span class="sr-only">(current)</span></a>
+                        <form action="{% url 'welcome' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-link nav-link" style="color: white">Home</button>
+                        </form>
                     </li>
                     {% if user.is_authenticated %}
                     <li class="nav-item active">
-                        <a class="nav-link" href="{% url 'feed' %}" style="color: white">Feed</a>
+                        <form action="{% url 'feed' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-link nav-link" style="color: white">Feed</button>
+                        </form>
                     </li>
                     <li class="nav-item">
                         <form action="{% url 'my_reports' %}" method="post">

@@ -30,8 +30,9 @@
           id="reportForm">
         {% csrf_token %}
         <fieldset>
-            <legend class="mb-4">
+            <legend class="mb-1">
                 <h1>Report Submission</h1>
+                <hr>
             </legend>
             <div class="mb-3">
                 <label for="description" class="form-label">Description</label>
@@ -59,7 +60,7 @@
             </div>
             <div class="form-check">
                 <input class="form-check-input" type="checkbox" name="allow_public_view" id="allow_public_view">
-                <label class="form-check-label" for="allow_public_view">
+                <label class="form-check-label mb-3" for="allow_public_view">
                     Allow public viewing of this report
                 </label>
             </div>
