@@ -32,13 +32,6 @@ def home(request):
 
 @staff_member_required
 def admin_home(request):
-    # reports = Report.objects.all().order_by('-id')  # Assuming you want the newest reports first
-    # for report in reports:
-    #     report.files = ReportS3File.objects.filter(report=report)
-        
-    # context = {
-    #     'reports': reports,
-    # }
     
     return render(request, 'admin_home.html')
 
@@ -104,14 +97,4 @@ def report(request):
 
 def welcome(request):
     return render(request, 'welcome.html')
-# from django.contrib.auth import logout
 
-# def custom_logout(request):
-#     logout(request)
-#     return render(request, "account/logout.html")
-
-# from django.shortcuts import redirect
-
-# def direct_google_login(request):
-#     # Redirect to the 'socialaccount_signup' URL for Google
-#     return redirect('socialaccount_signup', sociallogin='google')
