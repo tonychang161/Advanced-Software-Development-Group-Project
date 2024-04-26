@@ -13,6 +13,16 @@ from .models import Report, ReportS3File
 from .s3bucket import upload, generate_presigned_url, delete_file
 from .forms import ReportResolveForm
 from django.db.models import Count
+from django.contrib.auth.views import LogoutView
+from django.urls import reverse_lazy
+
+
+class CustomLogoutView(LogoutView):
+    template_name = 'logout.html' 
+    next_page = reverse_lazy('home')
+
+    def get(self, request, *args, **kwargs):
+        return render(request, self.template_name)
 
 
 def welcome(request):
