@@ -1,8 +1,14 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="container">
-    <h2 class="my-4">Public Feed</h2>
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="blue-purple-gradient rounded p-3 text-center mb-4 text-light">
+                <h1>Public Feed</h1>
+            </div>
+        </div>
+    </div>
     <div class="mb-3">
         <a href="?sort_by=-date_made" class="btn btn-primary{% if sort_by == '-date_made' %} active{% endif %}">Newest</a>
         <a href="?sort_by=likes" class="btn btn-primary{% if sort_by == 'likes' %} active{% endif %}">Most Liked</a>
