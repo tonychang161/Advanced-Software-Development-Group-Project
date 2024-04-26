@@ -17,6 +17,8 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from myapp import views
+from django.contrib.auth import views as auth_views
+from myapp.views import CustomLogoutView
 # from myapp.views import direct_google_login
 
 urlpatterns = [
@@ -38,5 +40,6 @@ urlpatterns = [
     path('access_forbidden/', views.no_access, name='access_forbidden'),
     path('resources/', views.resources, name='resources'),
     path('feed/', views.feed, name='feed'),
+    path('accounts/logout/', CustomLogoutView.as_view(), name='logout'),
 ]
 

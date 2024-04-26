@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .logout-container {
+        text-align: center;
+        padding: 50px;
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 5px;
+        margin-top: 20px;
+    }
+
+    .logout-link {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        margin: 4px 2px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    .logout-link:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<div class="logout-container">
+    <h1>Confirm Logout</h1>
+    <p>Are you sure you want to log out?</p>
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirm Logout</button>
+    </form>
+</div>
+{% endblock %}
