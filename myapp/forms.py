@@ -21,6 +21,9 @@ class ReportForm(forms.ModelForm):
     class Meta:
         model = Report
         fields = ['description', 'allow_public_view']
+        widgets = {
+            'description' : forms.Textarea(attrs={'maxlength': '200'}),
+        }
 
     def __init__(self, *args, **kwargs):
         self.user = kwargs.pop('user', None)
