@@ -3,58 +3,104 @@
 
 {% block content %}
 <div class="container py-5">
-    <h1>Report Detail</h1>
+    <div class="row">
+        <div class="col-12">
+            <h1 class="blue-purple-gradient rounded p-3 text-center mb-4 text-light">Report Detail</h1>
+        </div>
+    </div>
 
-    <div class="mb-4">
-        <p><strong>Report ID:</strong> {{ report.report_uuid }}</p>
-        <p><strong>Description:</strong> {{ report.description }}</p>
-        <p><strong>Status:</strong> {{ report.get_status_display }}</p>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4 h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Report Information</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="card-text"><strong>Report ID:</strong> {{ report.report_uuid }}</p>
+                            <p class="card-text"><strong>Description:</strong> {{ report.description }}</p>
+                            <p class="card-text">
+                                <strong>Status:</strong>
+                                {% if report.get_status_display == 'New' %}
+                                    <span class="badge bg-secondary">{{ report.get_status_display }}</span>
+                                {% elif report.get_status_display == 'In Progress' %}
+                                    <span class="badge bg-warning text-dark">{{ report.get_status_display }}</span>
+                                {% elif report.get_status_display == 'Resolved' %}
+                                    <span class="badge bg-success">{{ report.get_status_display }}</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card mb-4 h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Update Report Status</h5>
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="{{ form.status.id_for_label }}" class="form-label">{{ form.status.label }}</label>
+                            <select class="form-select" id="{{ form.status.id_for_label }}" name="{{ form.status.name }}" required>
+                                {% for value, display in form.status.field.choices %}
+                                    <option value="{{ value }}" {% if form.status.value == value %}selected{% endif %}>{{ display }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="invalid-feedback">Please select a status.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="{{ form.notes.id_for_label }}" class="form-label">{{ form.notes.label }}</label>
+                            <textarea class="form-control" id="{{ form.notes.id_for_label }}" name="{{ form.notes.name }}" rows="3">{{ form.notes.value|default_if_none:'' }}</textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update</button>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
 
     {% if presigned_urls %}
-    <h3>Files</h3>
-    <ul class="list-group">
-        {% for file, url in presigned_urls %}
-        <li class="list-group-item">
-            {% with file_name=file.s3_key|filename_from_path %}
-                {% if file_name|lower|endswith:".jpg" or file_name|lower|endswith:".jpeg" %}
-                <img src="{{ url }}" alt="{{ file_name }}" style="max-width:100%; height:auto;">
-                {% elif file_name|lower|endswith:".pdf" %}
-                <embed
-                    src="{{ url }}"
-                    type="application/pdf"
-                    frameBorder="0"
-                    scrolling="auto"
-                    height="800px"
-                    width="100%"
-                ></embed>
-                {% else %}
-                <embed
-                    src="{{ url }}"
-                    type="text/plain"
-                    frameBorder="0"
-                    scrolling="auto"
-                    height="800px"
-                    width="100%"
-                ></embed>
-                {% endif %}
-            {% endwith %}
-        </li>
-        {% endfor %}
-    </ul>
-    {% else %}
-    <p>No files attached to this report.</p>
-    {% endif %}
+    <div class="row">
+        <div class="justify-content-left col-3">
+            <h3 class="bg-light mb-2 mt-2 rounded text-center p-2" >Attached Files</h3>
+        </div>
     
-    <div class="container py-5">
-        <h1>Update Report Status</h1>
-        <form method="post">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit" class="btn btn-success">Update</button>
-        </form>
+        <div class="col-12">
+            
+            {% for file, url in presigned_urls %}
+            <div class="mb-4">
+                {% with file_name=file.s3_key|filename_from_path %}
+                    {% if file_name|lower|endswith:".jpg" or file_name|lower|endswith:".jpeg" %}
+                    <img src="{{ url }}" alt="{{ file_name }}" class="img-fluid">
+                    {% elif file_name|lower|endswith:".pdf" %}
+                    <div class="embed-responsive embed-responsive-16by9">
+                        <iframe class="embed-responsive-item" src="{{ url }}" allowfullscreen></iframe>
+                    </div>
+                    {% else %}
+                    <div class="embed-responsive embed-responsive-16by9">
+                        <iframe class="embed-responsive-item" src="{{ url }}" allowfullscreen></iframe>
+                    </div>
+                    {% endif %}
+                {% endwith %}
+            </div>
+            {% endfor %}
+        </div>
     </div>
+    {% else %}
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-info mt-2" role="alert">
+                No files attached to this report.
+            </div>
+        </div>
+    </div>
+    {% endif %}
 
-    <a href="{% url 'view_reports' %}" class="btn btn-primary">Back to Reports List</a>
+    <div class="row">
+        <div class="col-12">
+            <a href="{% url 'view_reports' %}" class="btn btn-secondary">Back to Reports List</a>
+        </div>
+    </div>
 </div>
 {% endblock %}
