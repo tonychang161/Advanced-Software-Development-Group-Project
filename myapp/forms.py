@@ -22,7 +22,7 @@ class ReportForm(forms.ModelForm):
         model = Report
         fields = ['description', 'allow_public_view']
         widgets = {
-            'description' : forms.Textarea(attrs={'maxlength': '200'}),
+            'description' : forms.Textarea(attrs={'maxlength': '300'}),
         }
 
     def __init__(self, *args, **kwargs):
