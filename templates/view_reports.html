@@ -28,11 +28,11 @@
                     <p class="card-text">
                         <strong>Status:</strong>
                         {% if report_with_files.report.get_status_display == 'New' %}
-                            <span class="badge bg-secondary">{{ report_with_files.report.get_status_display }}</span>
+                            <span class="badge bg-secondary text-light">{{ report_with_files.report.get_status_display }}</span>
                         {% elif report_with_files.report.get_status_display == 'In Progress' %}
                             <span class="badge bg-warning text-dark">{{ report_with_files.report.get_status_display }}</span>
                         {% elif report_with_files.report.get_status_display == 'Resolved' %}
-                            <span class="badge bg-success">{{ report_with_files.report.get_status_display }}</span>
+                            <span class="badge bg-success text-light">{{ report_with_files.report.get_status_display }}</span>
                         {% endif %}
                     </p>
                     <p><strong>Description:</strong> {{ report_with_files.report.description }}</p>

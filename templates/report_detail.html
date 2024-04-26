@@ -20,13 +20,13 @@
                             <p class="card-text"><strong>Description:</strong> {{ report.description }}</p>
                             <p class="card-text">
                                 <strong>Status:</strong>
-                                {% if report.get_status_display == 'New' %}
-                                    <span class="badge bg-secondary">{{ report.get_status_display }}</span>
-                                {% elif report.get_status_display == 'In Progress' %}
-                                    <span class="badge bg-warning text-dark">{{ report.get_status_display }}</span>
-                                {% elif report.get_status_display == 'Resolved' %}
-                                    <span class="badge bg-success">{{ report.get_status_display }}</span>
-                                {% endif %}
+                                {% if report_with_files.report.get_status_display == 'New' %}
+                            <span class="badge bg-secondary text-light">{{ report_with_files.report.get_status_display }}</span>
+                        {% elif report_with_files.report.get_status_display == 'In Progress' %}
+                            <span class="badge bg-warning text-dark">{{ report_with_files.report.get_status_display }}</span>
+                        {% elif report_with_files.report.get_status_display == 'Resolved' %}
+                            <span class="badge bg-success text-light">{{ report_with_files.report.get_status_display }}</span>
+                        {% endif %}
                             </p>
                         </div>
                     </div>
