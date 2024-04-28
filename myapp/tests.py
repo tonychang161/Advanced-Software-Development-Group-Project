@@ -23,9 +23,11 @@ class ReportModelTest(TestCase):
 
     def test_report_status_resolved(self):
         self.report.status = 'resolved'
+        self.report.notes = 'report has been resolved.'
         self.report.save()
         resolved_report = Report.objects.get(id=self.report.id)
         self.assertEqual(resolved_report.status, 'resolved')
+        self.assertEqual(resolved_report.notes, 'report has been resolved.')
 
     def test_report_public_view_toggle(self):
         self.report.allow_public_view = False
@@ -101,3 +103,40 @@ class ReportDetailViewTest(TestCase):
         response = self.client.post(reverse('delete_report', kwargs={'report_uuid': self.report.report_uuid}))
         self.assertEqual(response.status_code, 302)
         self.assertRaises(Report.DoesNotExist, Report.objects.get, id=self.report.id)
+
+class ReportLikeTests(TestCase):
+    def setUp(self):
+        self.user1 = User.objects.create_user(username='likeUsr1', password='123')
+        self.user2 = User.objects.create_user(username='liekUsr2', password='123')
+        self.report = Report.objects.create(description="HELP MY COMPANY IS LEAKING DATA", user=self.user1, allow_public_view=True
+                                            )
+        
+        self.report.likes.add(self.user2)
+
+    def test_like_report(self):  
+        self.assertEqual(self.report.likes.count(), 1) 
+
+class FeedViewTests(TestCase):
+    def setUp(self):
+        self.user1 = User.objects.create_user(username='feedUser1', password='123')
+
+        self.public_report = Report.objects.create(
+            description="pub report",
+            user=self.user1,
+            allow_public_view=True,
+            status = 'resolved'
+        )
+        self.private_report = Report.objects.create(
+            description="priv report",
+            user=self.user1,
+            allow_public_view=False,
+            status = 'resolved'
+        )
+
+    def test_feed(self):
+        self.client.login(username='feedUser1', password='123')
+        response = self.client.get(reverse('feed'))
+        self.assertEqual(response.status_code, 200)
+
+        self.assertContains(response, "pub report")
+        self.assertNotContains(response, "priv report")  
