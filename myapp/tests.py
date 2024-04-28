@@ -88,7 +88,8 @@ class ReportDetailViewTest(TestCase):
         self.report = Report.objects.create(description="Spooky hacker, please be careful.", user=self.user, status='new')
 
     def test_create_report_view(self):
-        response = self.client.post(reverse('report'), {'description': 'Spooky hacker, please be careful.','status': 'new','allow_public_view': True})
+        response = self.client.post(reverse('report'), {'description': 'Spooky hacker, please be careful.','status': 'new','allow_public_view': True}
+                                    )
         self.assertEqual(response.status_code, 302)
 
     def test_view_reports(self):
@@ -110,7 +111,6 @@ class ReportLikeTests(TestCase):
         self.user2 = User.objects.create_user(username='liekUsr2', password='123')
         self.report = Report.objects.create(description="HELP MY COMPANY IS LEAKING DATA", user=self.user1, allow_public_view=True
                                             )
-        
         self.report.likes.add(self.user2)
 
     def test_like_report(self):  
@@ -120,18 +120,10 @@ class FeedViewTests(TestCase):
     def setUp(self):
         self.user1 = User.objects.create_user(username='feedUser1', password='123')
 
-        self.public_report = Report.objects.create(
-            description="pub report",
-            user=self.user1,
-            allow_public_view=True,
-            status = 'resolved'
-        )
-        self.private_report = Report.objects.create(
-            description="priv report",
-            user=self.user1,
-            allow_public_view=False,
-            status = 'resolved'
-        )
+        self.public_report = Report.objects.create(description="pub report", user=self.user1, allow_public_view=True, status = 'resolved'
+                                                   )
+        self.private_report = Report.objects.create(description="priv report", user=self.user1, allow_public_view=False, status = 'resolved'
+                                                    )
 
     def test_feed(self):
         self.client.login(username='feedUser1', password='123')
@@ -140,3 +132,18 @@ class FeedViewTests(TestCase):
 
         self.assertContains(response, "pub report")
         self.assertNotContains(response, "priv report")  
+
+class ResourcesViewTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(username='resourcesUser1', password='123')
+
+    def test_resources_page_regular(self):
+        self.client.login(username='resourcesUser1', password='123')
+        response = self.client.get(reverse('resources'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "AI Ethics & Cybersecurity Resources")
+
+    def test_resources_page_anon(self):
+        response = self.client.get(reverse('resources'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "AI Ethics & Cybersecurity Resources")
