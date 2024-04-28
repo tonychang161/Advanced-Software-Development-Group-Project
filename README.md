@@ -1,7 +1,21 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-24ddc0f5d75046c5622901739e7c5dd533143b0c8e959d652212380cedb1ea36.svg)](https://classroom.github.com/a/qgEWmaMc)
-# Django Practice Assessment
+# Project BO-4
 
-__Name:__ Nurbol Lampert
+__Name:__ David Le, Lucas Kohler, Tony Chang, Ethan Stokey, Nurbol Lampert
 
-__Computing ID:__ cqq7gs
+__Computing ID:__ uyp7dr, zeq5dh, jmb5jh, gac8sb, cqq7gs
 
+__Accounts for Login:__
+
+__Common:__
+cs3240.student@gmail.com
+Password: NydewqGBh9CcUB9
+
+__Site Admin:__
+cs3240.super@gmail.com
+Username: siteadmin
+Password: siteadmin
+
+__Django Admin:__
+cs3240.django@gmail.com
+Username: admin
+Password: admin

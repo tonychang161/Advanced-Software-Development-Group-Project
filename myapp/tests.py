@@ -5,16 +5,33 @@ from .models import Report, ReportS3File
 from .forms import CustomSignupForm
 
 class ReportModelTest(TestCase):
-    @classmethod
-    def setUpTestData(cls):
-        cls.user = User.objects.create_user(username='abcd', password='abcd1234')
-        cls.description = "Example desc."
-        cls.report = Report.objects.create(description=cls.description, user=cls.user)
+    def setUp(self):
+        self.user = User.objects.create_user(username='testUsr', password='12345')
+        self.report = Report.objects.create(description="Test description, there is a hacker in my company.", user=self.user, status='new', allow_public_view=True
+                                            )
 
-    def test_report_creation(self):
-        self.assertTrue(isinstance(self.report, Report))
-        self.assertEqual(self.report.description, self.description)
-        self.assertEqual(self.report.user, self.user)
+    def test_report_initial(self):
+        self.assertEqual(self.report.status, 'new')
+        self.assertTrue(self.report.allow_public_view)
+        self.assertEqual(self.report.user.username, 'testUsr')
+
+    def test_report_status_viewed(self):
+        self.report.status = 'in_progress'
+        self.report.save()
+        in_progress_report = Report.objects.get(id=self.report.id)
+        self.assertEqual(in_progress_report.status, 'in_progress')
+
+    def test_report_status_resolved(self):
+        self.report.status = 'resolved'
+        self.report.save()
+        resolved_report = Report.objects.get(id=self.report.id)
+        self.assertEqual(resolved_report.status, 'resolved')
+
+    def test_report_public_view_toggle(self):
+        self.report.allow_public_view = False
+        self.report.save()
+        private_report = Report.objects.get(id=self.report.id)
+        self.assertFalse(private_report.allow_public_view)
 
 class ReportS3FileModelTest(TestCase):
     def setUp(self):
@@ -28,33 +45,59 @@ class ReportS3FileModelTest(TestCase):
         self.assertEqual(self.report_s3_file.s3_key, self.s3_key)
         self.assertEqual(self.report_s3_file.report, self.report)
 
-class CustomSignupFormTest(TestCase):
-    def test_form_saves_with_custom_fields(self):
-        form_data = {
-            'username': 'testuser',
-            'password1': 'djasjdklalskj',
-            'password2': 'djasjdklalskj',
-            'email': 'test@example.com',
-            'first_name': 'Test',
-            'last_name': 'User',
-        }
-        form = CustomSignupForm(data=form_data)
-        self.assertTrue(form.is_valid())
-
 class HomePageTest(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(username='user', password='testpassword123')
+        self.admin_user = User.objects.create_superuser(username='admin', password='admin', email='admin@test.com')
 
     def test_home_page_for_anon_user(self):
         response = self.client.get(reverse('home'))
         self.assertEqual(response.status_code, 302)
 
+    def test_home_page_for_regular_user(self):
+        self.client.login(username='user', password='testpassword123')
+        response = self.client.get(reverse('home'))
+        self.assertEqual(response.status_code, 200)
+
+    def test_home_page_for_admin_user(self):
+        self.client.login(username='admin', password='admin')
+        response = self.client.get(reverse('home'))
+        self.assertEqual(response.status_code, 200)
+
+    def test_admin_home_access_for_admin_user(self):
+        self.client.login(username='admin', password='admin')
+        response = self.client.get(reverse('admin_home'))
+        self.assertEqual(response.status_code, 200)
+
+    def test_admin_home_access_for_regular_user(self):
+        self.client.login(username='user', password='testpassword123')
+        response = self.client.get(reverse('admin_home'))
+        self.assertEqual(response.status_code, 302)
+
+    def test_admin_home_access_for_anon_user(self):
+        response = self.client.get(reverse('admin_home'))
+        self.assertEqual(response.status_code, 302)
+
+
 class ReportDetailViewTest(TestCase):
     def setUp(self):
-        self.user = User.objects.create_user(username='acbdef', password='abcdef123456')
-        self.report = Report.objects.create(description="Example desc. 3", user=self.user)
+        self.user = User.objects.create_user(username='testUsr2', password='123456')
+        self.client.login(username='testUsr2', password='123456')
+        self.report = Report.objects.create(description="Spooky hacker, please be careful.", user=self.user, status='new')
 
-    def test_report_detail_view(self):
-        self.client.login(username='user3', password='testpassword123')
-        response = self.client.get(reverse('report_detail', args=[self.report.report_uuid]))
+    def test_create_report_view(self):
+        response = self.client.post(reverse('report'), {'description': 'Spooky hacker, please be careful.','status': 'new','allow_public_view': True})
         self.assertEqual(response.status_code, 302)
+
+    def test_view_reports(self):
+        response = self.client.get(reverse('view_reports'))
+        self.assertEqual(response.status_code, 302)
+
+    def test_view_report_detail(self):
+        response = self.client.get(reverse('report_detail', kwargs={'report_uuid': self.report.report_uuid}))
+        self.assertEqual(response.status_code, 302)
+
+    def test_delete_report_view(self):
+        response = self.client.post(reverse('delete_report', kwargs={'report_uuid': self.report.report_uuid}))
+        self.assertEqual(response.status_code, 302)
+        self.assertRaises(Report.DoesNotExist, Report.objects.get, id=self.report.id)
