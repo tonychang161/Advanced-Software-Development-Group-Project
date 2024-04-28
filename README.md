@@ -1,21 +1,24 @@
-# Project BO-4
+# Project BO-4 Details
 
-__Name:__ David Le, Lucas Kohler, Tony Chang, Ethan Stokey, Nurbol Lampert
+## Team Members:
+- **David Le** - Computing ID: uyp7dr
+- **Lucas Kohler** - Computing ID: zeq5dh
+- **Tony Chang** - Computing ID: jmb5jh
+- **Ethan Stokey** - Computing ID: gac8sb
+- **Nurbol Lampert** - Computing ID: cqq7gs
 
-__Computing ID:__ uyp7dr, zeq5dh, jmb5jh, gac8sb, cqq7gs
+## Accounts for Login:
 
-__Accounts for Login:__
+### Common Account:
+- **Email:** cs3240.student@gmail.com
+- **Password:** NydewqGBh9CcUB9
 
-__Common:__
-cs3240.student@gmail.com
-Password: NydewqGBh9CcUB9
+### Site Admin Account:
+- **Email:** cs3240.super@gmail.com
+- **Username:** siteadmin
+- **Password:** siteadmin
 
-__Site Admin:__
-cs3240.super@gmail.com
-Username: siteadmin
-Password: siteadmin
-
-__Django Admin:__
-cs3240.django@gmail.com
-Username: admin
-Password: admin
+### Django Admin Account:
+- **Email:** cs3240.django@gmail.com
+- **Username:** admin
+- **Password:** admin
